@@ -676,10 +676,10 @@ footer{padding-top:6px}
         <h3 class="rsub">Día por día</h3>
         <div class="rdays" id="rdays"></div>
         <ul class="leg" id="rleg" style="margin:6px 0 0"></ul>
-        <h3 class="rsub">Plan contra real</h3>
+        <div class="hh" style="align-items:center;margin-top:16px"><h3 class="rsub" style="margin:0">Plan contra real</h3><div class="chips" id="rsort" style="margin:0"></div></div><div style="height:8px"></div>
         <div class="rbars" id="rbars"></div>
       </section>
-      <section class="card"><h2>Bitácora</h2><div class="rtl" id="rtl"></div></section>
+      <section class="card"><div class="hh" style="align-items:center;margin-bottom:10px"><h2 class="sect" style="margin:0">Bitácora</h2><div class="chips" id="rtsort" style="margin:0"></div></div><div class="rtl" id="rtl"></div></section>
       <section class="card"><h2>Promedio por actividad</h2><div class="rgrid" id="rstats"></div></section>
       <section class="card"><details><summary class="sect" style="cursor:pointer;margin:0">Tabla de sesiones cerradas</summary><div style="margin:10px 0"><button class="ghost" id="rclear" type="button">Borrar registro</button></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Actividad</th><th>Duración</th><th>Plan</th></tr></thead><tbody id="rrows"></tbody></table></div></details></section>
       <section class="card" id="bak">
@@ -802,6 +802,9 @@ const mis=()=>({k:"mis",t:"Checklist silvestre",m:120,w:"tarde · 2 h",id:"mis",
 const CRI=()=>({k:"cri",t:"Gestión completa de crianza",m:60,w:"1 h",id:"cri",sub:["Llenar cercados de carburante","Comprar lo que falte","Hacer las cruzas","Ordenar dragopavos","Cazar monturas si faltan"]});
 const KAM=(x=[])=>({k:"kam",t:"Cosecha de kamas",m:60,w:"1 h",id:"kam",subt:"Opcionales, según cómo venga el día",sub:["Cobrar almanichas de todos los PJ","Revisar inventarios y pasar todo al main","Subir recursos, consumibles y equipables al mercadillo","Craftear equipables para romper o maguear","Encargos de gremio","Mercenario en búsqueda de grupo",...x]});
 const OFR=()=>({k:"alm",t:"Repartir ofrendas de la semana entre los PJ",m:60,w:"tarde-noche · 1 h",id:"ofr"});
+const OFI=()=>({k:"mag",t:"Subir oficios: zapatero y zapateromago",m:60,w:"1 h",id:"ofi",sub:["Craftear una tanda","Maguearla y dejarla vendible"]});
+const MER=()=>({k:"kam",t:"Mercadillo: comprar, vender y ajustar precios",m:60,w:"1 h",id:"mer"});
+const GAN=()=>({k:"cri",t:"Ganadería: capturar, cruzar y clonar",m:60,w:"1 h",id:"gan"});
 /* Rutina base: lunes a domingo */
 const BASE=[
   [ALMT,CRI(),mis()],
@@ -824,7 +827,13 @@ const WEEKS={
   6:[ALMT,{k:"alm",t:"Comprar ofrendas del 9 al 23 nov",m:45,w:"tarde-noche",id:"cof2"},OFR(),{k:"cri",t:"Cruzas con bonus activo",m:30,w:"tarde-noche",id:"crz"}]
  },
  "2026-11-09":{2:[ALMT,mis(),{k:"mis",t:"Logros de Haluín full",m:60,w:"1 h",id:"hal"},KAM()],3:[ALMT,{k:"alm",t:"Farmear 50 Linternas de tritáceo",m:60,w:"botín +50% · 1 h",id:"lin",sub:["Cazar Tritáceos y Brethones"]},mis()],6:[ALMT,OFR(),{k:"alm",t:"Comprar ofrendas del 24 nov al 8 dic",m:45,w:"antes de que suban",id:"cof3"}]},
- "2026-11-30":{6:[ALMT,OFR(),{k:"alm",t:"Comprar ofrendas del 9 al 23 dic",m:45,w:"antes de que suban",id:"cof4"}]}
+ "2026-11-16":{title:"Desde el jueves, solo main",3:[ALMT,OFI(),MER()]},
+ "2026-11-23":{title:"Solo main: oficios, kamas y ganadería",
+  0:[ALMT,CRI(),GAN(),MER()],
+  1:[ALMT,OFI(),MER()],
+  2:[ALMT,{k:"mis",t:"Planificación de la nueva aventura",m:120,w:"2 h",id:"pla"},KAM()],
+  3:[ALMT,OFI(),GAN()]},
+ "2026-11-30":{title:"Lunes aún sin misiones",0:[ALMT,CRI(),GAN(),MER()],6:[ALMT,OFR(),{k:"alm",t:"Comprar ofrendas del 9 al 23 dic",m:45,w:"antes de que suban",id:"cof4"}]}
 };
 const SPECIAL=[
  {d:"2026-11-04",f:"Se busca +200% hoy: buen día para uno",hide:1},
@@ -1070,10 +1079,10 @@ function syncAlm(){const b=blockOf(iso(wk));if(b){aw=b[0];ofr()}}
 function ofr(){
   const c=$("wchips");c.textContent="";
   BLOCKS.forEach(x=>{const w=x[0],b=el("button","chip",short(bStart(x))+" al "+short(bEnd(x)));b.type="button";b.setAttribute("aria-pressed",w===aw);b.onclick=()=>{aw=w;ofr()};c.append(b)});
-  const pl=el("label","pj","Personajes");pl.append(pjIn);const cl=el("label","pj","Cuentas");cl.style.marginLeft="0";cl.append(ctIn);c.append(pl,cl);
+  const pl=el("label","pj","Personajes");pl.title="Total de personajes. Kyuji no entrega: se compra para uno menos";pl.append(pjIn);const cl=el("label","pj","Cuentas");cl.style.marginLeft="0";cl.append(ctIn);c.append(pl,cl);
   const pkey="tk-pago-"+aw,pay=get(pkey,{});
-  const ptot=()=>{const t=Object.values(pay).reduce((a,b)=>a+b,0),n=Object.keys(pay).length,cnt=+pjIn.value||1;$("ptotal").textContent=kFmt(t);$("pdet").textContent=n?n+(n===1?" ofrenda":" ofrendas")+" · "+kFmt(t/n)+" por día · "+kFmt(t/n/cnt)+" por personaje al día":"Anota lo que pagaste o pega el log";};
-  const pj=+pjIn.value||0,ct=+ctIn.value||1,key="tk-compra-"+aw,st=get(key,{}),u=$("ofr");u.textContent="";
+  const ptot=()=>{const t=Object.values(pay).reduce((a,b)=>a+b,0),n=Object.keys(pay).length,cnt=Math.max(1,(+pjIn.value||1)-EXC.length);$("ptotal").textContent=kFmt(t);$("pdet").textContent=n?n+(n===1?" ofrenda":" ofrendas")+" · "+kFmt(t/n)+" por día · "+kFmt(t/n/cnt)+" por personaje al día":"Anota lo que pagaste o pega el log";};
+  const pj=Math.max(0,(+pjIn.value||0)-EXC.length),ct=+ctIn.value||1,key="tk-compra-"+aw,st=get(key,{}),u=$("ofr");u.textContent="";
   const m=new Date(aw+"T12:00:00");let done=0;
   const days=BLOCKS.find(b=>b[0]===aw)[1];
   for(let i=0;i<days;i++){
@@ -1105,7 +1114,9 @@ function ofr(){
 /* Entrega por cuenta y personaje */
 var ed=almDay();
 const entKey=d=>"tk-ent-"+d;
-function slots(){const pj=+get("tk-pj",25)||25,ct=+get("tk-cuentas",5)||5,per=Math.ceil(pj/ct),o=[];let n=0;for(let c=1;c<=ct;c++){const a=[];for(let i=1;i<=per&&n<pj;i++,n++)a.push(i);o.push({c,a})}return o}
+/* Personajes que no entregan: cuenta-personaje. Kyuji ya tiene el Dolmanax */
+const EXC=["1-1"];
+function slots(){const pj=+get("tk-pj",25)||25,ct=+get("tk-cuentas",5)||5,per=Math.ceil(pj/ct),o=[];let n=0;for(let c=1;c<=ct;c++){const a=[];for(let i=1;i<=per&&n<pj;i++,n++)if(!EXC.includes(c+"-"+i))a.push(i);o.push({c,a})}return o}
 function entCount(d){const st=get(entKey(d),{}),sl=slots(),t=sl.reduce((a,x)=>a+x.a.length,0);let n=0,next=null;sl.forEach(x=>x.a.forEach(i=>{if(st[x.c+"-"+i])n++;else if(!next)next="Cuenta "+x.c+", personaje "+i}));return {n,t,next}}
 function entDone(d){
   const dt=new Date(d+"T12:00:00"),m=iso(monOf(dt)),di=(dt.getDay()+6)%7,tid="alm-"+di+"@"+m,c=entCount(d),es=get(entKey(d),{});
@@ -1373,12 +1384,12 @@ function resumen(){
   const lg=$("rleg");lg.textContent="";Object.keys(T).filter(k=>real[k]).forEach(k=>{const l=el("li");l.style.setProperty("--c","var("+T[k].c+")");l.append(el("i"),T[k].n);lg.append(l)});
   const pl=el("li");pl.append("Línea punteada: lo planeado para ese día. Toca un día para ir a su detalle.");lg.append(pl);
   const br=$("rbars");br.textContent="";
-  Object.keys(T).filter(k=>plan[k]||real[k]).sort((x,y)=>(plan[y]||0)-(plan[x]||0)).forEach(k=>{
+  Object.keys(T).filter(k=>plan[k]||real[k]).sort((x,y)=>rSort==="real"?(real[y]||0)-(real[x]||0)||(plan[y]||0)-(plan[x]||0):rSort==="pct"?(real[y]||0)/(plan[y]||1)-(real[x]||0)/(plan[x]||1):(plan[y]||0)-(plan[x]||0)).forEach(k=>{
     const pm=plan[k]||0,rm=(real[k]||0)/60,row=el("div","rb");row.style.setProperty("--c","var("+T[k].c+")");
     const bar=el("div","bar"),f=el("i");f.style.cssText="background:var(--c);width:"+Math.min(100,pm?rm/pm*100:100)+"%";bar.append(f);
     row.append(tslot(k,"sm"),el("span",null,T[k].n),bar,el("span","cnt",fmt(rm)+" de "+fmt(pm)));br.append(row)});
   const tl=$("rtl");tl.textContent="";
-  days.filter(D=>D.it.length||D.note).forEach(D=>{const s=el("section","rtd"),h=el("header",null,DIAS[D.di]+" "+short(D.d)),bd=el("div");s.id="rt-"+D.ds;bd.style.cssText="display:grid;gap:6px;min-width:0";
+  days.filter(D=>D.it.length||D.note).sort((x,y)=>rTl==="real"?y.real-x.real:0).forEach(D=>{const s=el("section","rtd"),h=el("header",null,DIAS[D.di]+" "+short(D.d)),bd=el("div");s.id="rt-"+D.ds;bd.style.cssText="display:grid;gap:6px;min-width:0";
     h.append(el("small",null,(D.real?fmt(D.real/60)+" · ":"")+D.done+"/"+D.tot+" tareas"));
     if(D.it.length){const u=el("ul");D.it.forEach(i=>{const li=el("li","rti"),tx=el("span",null,i.t),tm=el("b",null,clock(i.s));li.style.setProperty("--c","var("+T[i.k].c+")");
       tx.append(el("small",null,T[i.k].n+" · "+i.n+(i.n===1?" sesión":" sesiones")+(i.open?" · sin cerrar":"")));tm.append(el("small",null,"plan "+fmt(i.m)));li.append(tslot(i.k,"sm"),tx,tm);u.append(li)});bd.append(u)}
@@ -1388,6 +1399,8 @@ function resumen(){
 }
 $("rmode").append(...[["sem","Semana"],["mes","Mes"]].map(([k,l])=>{const b=el("button","chip",l);b.type="button";b.dataset.k=k;b.onclick=()=>{rMode=k;rOff=0;modeUi();resumen()};return b}));
 const modeUi=()=>document.querySelectorAll("#rmode .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===rMode));modeUi();
+let rSort="real",rTl="fecha";
+const sortUi=()=>{[["rsort",[["real","Horas jugadas"],["plan","Plan"],["pct","% cumplido"]],()=>rSort,v=>rSort=v],["rtsort",[["fecha","Por fecha"],["real","Más jugado primero"]],()=>rTl,v=>rTl=v]].forEach(([id,os,g,s])=>{const b=$(id);b.textContent="";os.forEach(([k,l])=>{const c=el("button","chip",l);c.type="button";c.setAttribute("aria-pressed",g()===k);c.onclick=()=>{s(k);sortUi();resumen()};b.append(c)})})};sortUi();
 $("rprev").onclick=()=>{rOff--;resumen()};$("rnext").onclick=()=>{rOff++;resumen()};
 /* Respaldo */
 const GIST_F="semana-tal-kasha.json",GIST_D="Semana en Tal Kasha · respaldo";
