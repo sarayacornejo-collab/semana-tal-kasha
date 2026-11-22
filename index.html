@@ -1105,7 +1105,9 @@ function ofr(){
     const cp=el("button","copy");cp.type="button";cp.title="Copiar nombre";cp.append(a[4]);cp.append(el("span",null,"clic para copiar"));
     cp.onclick=()=>copy(a[4]);
     const w=el("div");w.append(cp);if(NOTE[a[4]])w.append(el("small","warn",NOTE[a[4]]));if(soloMain(a[0]))w.append(el("small","warn","Solo cuenta main: "+pj+" PJ"));
-    const pc=el("div","pc");const acc=el("div","acc",String(Math.ceil(a[5]*pj/ct)).replace(/\B(?=(\d{3})+$)/g,".")+" ");acc.append(el("small",null,"por cuenta"));const per=el("div","per",a[5]+" ");per.append(el("small",null,"por personaje"));pc.append(acc,per);
+    const pc=el("div","pc");const grp=[];slots(a[0]).forEach(x=>{if(!x.a.length)return;const lb=x.c===1&&x.a.length<5?"main ("+x.a.length+" PJ)":"cuenta de "+x.a.length+" PJ",g=grp.find(y=>y.l===lb);if(g)g.n++;else grp.push({l:lb,q:a[5]*x.a.length,n:1})});
+    grp.forEach(g=>{const acc=el("div","acc",String(g.q).replace(/\B(?=(\d{3})+$)/g,".")+" ");acc.append(el("small",null,(g.l.startsWith("main")?"en la ":"por ")+g.l+(g.n>1?" ×"+g.n:"")));pc.append(acc)});
+    const per=el("div","per",a[5]+" ");per.append(el("small",null,"por personaje"));pc.append(per);
     const nn=el("div","nn",String(a[5]*pj).replace(/\B(?=(\d{3})+$)/g,"."));nn.append(el("small",null,lots(a[5]*pj)));
     const pa=el("label","paid");const pin=el("input");pin.inputMode="numeric";pin.placeholder="Pagué";pin.setAttribute("aria-label","Kamas pagadas por "+a[4]);pin.value=pay[a[0]]?pay[a[0]].toLocaleString("es-CL"):"";
     pin.oninput=()=>{const n=kNum(pin.value);pin.value=n?n.toLocaleString("es-CL"):"";if(n)pay[a[0]]=n;else delete pay[a[0]];put(pkey,pay);ptot()};pa.append(pin);
