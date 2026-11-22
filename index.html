@@ -802,7 +802,7 @@ const ALM=[
 const NOTE={"Capa Bilidad":"Es equipo: cuesta juntar 25 sueltas, revísalo temprano","Diente de cervelicoso":"Esta semana lo farmeas el jueves: no lo compres","Linterna de tritáceo":"La farmeas el jueves 12: no la compres"};
 const ALMT={k:"alm",t:"Entregar ofrenda, todos los PJ",m:15,w:"15 min",id:"alm"};
 /* Del 19 al 30 de noviembre solo juega la cuenta main: el Almanax es para sus 4 PJ sin Kyuji */
-const SOLO_MAIN=["2026-11-19","2026-11-30"],soloMain=d=>d>=SOLO_MAIN[0]&&d<=SOLO_MAIN[1];
+const SOLO_MAIN=["2026-11-19","2026-11-21"],soloMain=d=>d>=SOLO_MAIN[0]&&d<=SOLO_MAIN[1];
 const ALM5={...ALMT,t:"Entregar ofrenda, solo cuenta main (4 PJ)",m:5,w:"5 min"};
 const SILV="https://www.torrentearcano.com/checklist-silvestre";
 const extA=(u,...n)=>{const a=el("a","ext");a.href=u;a.target="_blank";a.rel="noopener";a.title="Abrir checklist en Torrente Arcano";a.append(...n);return a};
@@ -836,21 +836,12 @@ const WEEKS={
   6:[ALMT,{k:"alm",t:"Comprar ofrendas del 9 al 23 nov",m:45,w:"tarde-noche",id:"cof2"},OFR(),{k:"cri",t:"Cruzas con bonus activo",m:30,w:"tarde-noche",id:"crz"}]
  },
  "2026-11-09":{2:[ALMT,mis(),{k:"mis",t:"Logros de Haluín full",m:60,w:"1 h",id:"hal"},KAM()],3:[ALMT,{k:"alm",t:"Farmear 50 Linternas de tritáceo",m:60,w:"botín +50% · 1 h",id:"lin",sub:["Cazar Tritáceos y Brethones"]},mis()],6:[ALMT,{k:"alm",t:"Comprar ofrendas del 24 al 30 nov, solo 4 PJ",m:15,w:"poco: solo la cuenta main",id:"cof3"}]},
- "2026-11-16":{title:"Desde el jueves, solo cuenta main",
+ "2026-11-16":{title:"Jueves a sábado solo cuenta main",
   3:[ALM5,OFI(),MER()],
   4:[ALM5,BGR(),OFI(),GAN()],
   5:[ALM5,...BASE[5].slice(1)],
-  6:[ALM5]},
- "2026-11-23":{title:"Solo cuenta main: oficios, kamas y ganadería",
-  0:[ALM5,CRI(),GAN(),MER()],
-  1:[ALM5,OFI(),MER()],
-  2:[ALM5,{k:"mis",t:"Planificación de la nueva aventura",m:120,w:"2 h",id:"pla"},KAM()],
-  3:[ALM5,OFI(),GAN()],
-  4:[ALM5,BGR(),OFI(),GAN()],
-  5:[ALM5,...BASE[5].slice(1)],
-  6:[ALM5]},
- "2026-11-30":{title:"Vuelve el abono el lunes",0:[ALM5,CRI(),GAN(),MER(),{k:"alm",t:"Comprar ofrendas del 1 al 14 dic",m:45,w:"con el abono de vuelta",id:"cof5"},{...OFR(),t:"Repartir ofrendas entre todos los PJ"}]},
- "2026-12-07":{6:[ALMT,OFR(),{k:"alm",t:"Comprar ofrendas desde el 15 dic",m:45,w:"antes de que suban",id:"cof4"}]}
+  6:[ALMT,{k:"alm",t:"Almanax 2 semanas: comprar y repartir para todos los PJ menos Kyuji",m:75,w:"con el abono de vuelta",id:"cof5"},mis()]},
+ "2026-11-30":{6:[ALMT,OFR(),{k:"alm",t:"Comprar ofrendas del 8 al 23 dic",m:45,w:"antes de que suban",id:"cof4"}]}
 };
 const SPECIAL=[
  {d:"2026-11-04",f:"Se busca +200% hoy: buen día para uno",hide:1},
@@ -858,9 +849,8 @@ const SPECIAL=[
  {d:"2026-11-06",l:"6–8 nov",t:"Bonus de oficio, XP y drop",f:"Solo esta semana sin Sueños Infinitos. Compra temprano: los recursos van a subir"},
  {d:"2026-11-12",f:"Botín +50% con trithones: saca aquí las linternas",hide:1},
  {d:"2026-11-10",l:"10 nov",t:"Otoul y monturas Precoz",f:"Otoul: haz hoy las cruzas de columna más caras"},
- {d:"2026-11-19",l:"19–30 nov",t:"Solo cuenta main: sin Sueños ni misiones",f:"Desde hoy solo la cuenta main: Almanax con 4 PJ"},
+ {d:"2026-11-19",l:"19–21 nov",t:"Solo cuenta main",f:"Desde hoy solo la cuenta main: Almanax con 4 PJ"},
  {d:"2026-11-26",l:"26 nov",t:"Doble botín en mazmorras",f:"Buen día para farmear mazmorras con el team"},
- {d:"2026-11-30",f:"Vuelve el abono: compra para 2 semanas y reparte",hide:1},
  {d:"2026-12-10",l:"10 dic",t:"Foya: fase de amor ×2",f:"Foya: programa la fase de amor para hoy"},
  {d:"2026-12-31",l:"Diciembre",t:"Clase Bellaphone, sin fecha exacta"}
 ];
@@ -1092,7 +1082,7 @@ $("wprev").onclick=()=>{wk=addD(wk,-7);board();syncAlm()};
 $("wnext").onclick=()=>{wk=addD(wk,7);board();syncAlm()};
 $("wnow").onclick=()=>{wk=monOf(new Date());board();syncAlm()};
 /* Almanax */
-const BLOCKS=[["2026-11-02",7],["2026-11-09",15],["2026-11-24",7],["2026-12-01",14],["2026-12-15",9]]; /* inicio, días */
+const BLOCKS=[["2026-11-02",7],["2026-11-09",15],["2026-11-24",14],["2026-12-08",16]]; /* inicio, días */
 const bStart=b=>new Date(b[0]+"T12:00:00"), bEnd=b=>addD(bStart(b),b[1]-1);
 const blockOf=d=>BLOCKS.find(b=>d>=b[0]&&d<=iso(bEnd(b)));
 let aw=(()=>{const td=iso(new Date());for(const b of BLOCKS){if(iso(bEnd(b))<td)continue;const st=get("tk-compra-"+b[0],{});for(let i=0;i<b[1];i++)if(!st[iso(addD(bStart(b),i))])return b[0]}return BLOCKS[BLOCKS.length-1][0]})();
