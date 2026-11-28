@@ -539,7 +539,7 @@ footer{padding-top:6px}
 .kgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 #snch .rdc i{background:linear-gradient(180deg,var(--t-sue),color-mix(in srgb,var(--t-sue) 55%,transparent))}
 @media (max-width:760px){
-  .top .tabs{grid-template-columns:repeat(7,1fr);border-radius:0;border:0;border-top:1px solid var(--hero-line);background:var(--hero)}
+  .top .tabs{grid-template-columns:repeat(8,1fr);border-radius:0;border:0;border-top:1px solid var(--hero-line);background:var(--hero)}
   .tab{font-size:.62rem;padding:9px 0}
   .today h2{font-size:1.3rem}
   .snh{grid-template-columns:minmax(0,1fr)}
@@ -550,6 +550,51 @@ footer{padding-top:6px}
   .rlead{font-size:1.15rem}
   .snf input,.subin,.capc input,.actf select,.actf input[type=text],.actf input[type=number],.zaddf input{font-size:16px}
 }
+/* Aventura Belíades */
+.blh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+.blh h2{margin:0;font:800 1.7rem/1.1 var(--f-d);font-stretch:112%}
+.blh p{margin:4px 0 0;color:var(--mute);font-size:.88rem;max-width:70ch}
+.blcd{text-align:right}
+.blcd b{display:block;font:700 2rem var(--f-m);color:var(--orange)}
+.blcd span{font-size:.78rem;color:var(--mute)}
+.blteam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin-top:14px}
+.blpj{background:var(--sunk);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:11px;padding:9px 11px;display:grid;gap:5px}
+.blpj input[type=text]{border:0;background:none;color:var(--ink);font:700 1rem var(--f-d);padding:0;width:100%;min-width:0}
+.blpj small{font:600 .62rem var(--f-b);letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
+.blpj em{font-style:normal;font-size:.78rem;color:var(--mute);line-height:1.3}
+.blnum{display:flex;gap:10px;flex-wrap:wrap}
+.blnum label{display:flex;align-items:center;gap:5px;font-size:.74rem;color:var(--mute)}
+.blnum input,.blnum select{width:58px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);padding:2px 5px;font:600 .82rem var(--f-m);text-align:right}
+.blnum select{width:auto;text-align:left}
+.blchk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;align-items:start}
+.blck{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.blck li label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start;padding:5px 4px;border-radius:7px;cursor:pointer;font-size:.86rem;line-height:1.3}
+.blck li label:hover{background:var(--sunk)}
+.blck li label small{display:block;color:var(--mute);font-size:.74rem;margin-top:1px}
+.blck li label:has(.cb:checked) span{color:var(--faint);text-decoration:line-through}
+.blck .blsub{font:600 .62rem var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:8px 4px 2px}
+.blck a{color:var(--orange)}
+.blsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.blsel .chip[aria-pressed="true"]{background:var(--c,var(--fill));border-color:var(--c,var(--fill));color:#fff}
+.blgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
+.blcol{background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.blcol.use{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.blcol h3{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 .95rem var(--f-d)}
+.blcol h3 small{font:600 .7rem var(--f-m);color:var(--orange)}
+.blst{font:500 .72rem var(--f-m);color:var(--mute);margin-bottom:4px}
+.blit{display:grid;grid-template-columns:66px minmax(0,1fr) 20px;gap:8px;align-items:center;font-size:.84rem;padding:2px 0}
+.blit i{font-style:normal;font:600 .6rem var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.blit .fu{font-size:.66rem;color:var(--t-sue);font-weight:700;margin-left:4px}
+.blit .cb{width:18px;height:18px}
+.blit:has(.cb:checked) span{color:var(--faint);text-decoration:line-through}
+.bllinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;margin-top:6px}
+.bllinks a{color:var(--orange)}
+.blnote{margin:8px 0 0;font-size:.8rem;color:var(--mute);max-width:90ch}
+.blshop{columns:2 260px;column-gap:24px;margin:0;padding:0;list-style:none}
+.blshop li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-bottom:1px dashed var(--line);font-size:.86rem}
+.blshop li b{font:700 .86rem var(--f-m);color:var(--orange)}
+.blshop li.got{opacity:.5}
+@media (max-width:760px){.blgrid{grid-template-columns:minmax(0,1fr)}.blh{grid-template-columns:minmax(0,1fr)}.blcd{text-align:left}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#89b820"/><stop offset="1" stop-color="#f5c625"/></linearGradient></defs></svg>
@@ -561,6 +606,7 @@ footer{padding-top:6px}
     <a class="tab" href="#almanax" data-v="almanax">Almanax</a>
     <a class="tab" href="#crianza" data-v="crianza">Crianza</a>
     <a class="tab" href="#suenos" data-v="suenos">Sueños</a>
+    <a class="tab" href="#beliades" data-v="beliades">Belíades</a>
     <a class="tab" href="#registro" data-v="registro">Registro</a>
     <a class="tab" href="#kamas" data-v="kamas">Kamas</a>
     <a class="tab" href="#links" data-v="links">Links</a>
@@ -724,6 +770,7 @@ footer{padding-top:6px}
       </section>
     </div>
   </div>
+  <div id="v-beliades" hidden><div id="belv" style="display:grid;gap:18px"></div></div>
   <div id="v-links" hidden><div id="linkg" style="display:grid;gap:18px"></div></div>
   <footer>Rutina base, no regla. Tu avance se guarda en este navegador y en tu respaldo. Almanax cargado hasta el 23 de diciembre de 2026. Íconos de DofusDB y dofusdude.</footer>
 </main>
@@ -851,8 +898,8 @@ const SPECIAL=[
  {d:"2026-11-10",l:"10 nov",t:"Otoul y monturas Precoz",f:"Otoul: haz hoy las cruzas de columna más caras"},
  {d:"2026-11-19",l:"19–21 nov",t:"Solo cuenta main",f:"Desde hoy solo la cuenta main: Almanax con 4 PJ"},
  {d:"2026-11-26",l:"26 nov",t:"Doble botín en mazmorras",f:"Buen día para farmear mazmorras con el team"},
- {d:"2026-12-10",l:"10 dic",t:"Foya: fase de amor ×2",f:"Foya: programa la fase de amor para hoy"},
- {d:"2026-12-31",l:"Diciembre",t:"Clase Bellaphone, sin fecha exacta"}
+ {d:"2026-12-08",l:"8 dic",t:"Salen las Belíades",f:"Salen las Belíades: crear los 5 PJ y partir La Fuente"},
+ {d:"2026-12-10",l:"10 dic",t:"Foya: fase de amor ×2",f:"Foya: programa la fase de amor para hoy"}
 ];
 const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"], MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 
@@ -958,7 +1005,7 @@ function reopen(tid){
   const x=getSes(tid);if(!x.c)return;x.c=0;putSes(tid,x);
   put("tk-log",get("tk-log",[]).filter(l=>l.tid!==tid));refresh();
 }
-function refresh(){board();log();ent();today();if(typeof resumen==="function"&&$("rtot"))resumen();if(typeof sn==="function")sn()}
+function refresh(){board();log();ent();today();if(typeof bel==="function"&&$("belv"))bel();if(typeof resumen==="function"&&$("rtot"))resumen();if(typeof sn==="function")sn()}
 /* Overlay: ventana flotante siempre encima (Document Picture-in-Picture) */
 let ov=null,ovNote=null;
 async function openOverlay(){
@@ -1596,8 +1643,116 @@ function sn(){
     const q=snGet();q.runs=[...q.runs,r];put("tk-suenos",q);["snp1","snk1","snr1","snm1"].forEach(i=>$(i).value="");sn();toast("Run guardada")};
   $("snuse").onclick=()=>{const l=get("tk-log",[]).find(x=>x.k==="sue");if(!l){toast("Aún no hay una run medida con ▶");return}$("snm1").value=Math.round(l.s/60);toast("Usé la última run medida: "+clock(l.s))};
 })();
+/* ===== Aventura Belíades: 5 PJ, uno por linaje. Sets de Huzounet y variante del optimizador (datos de la beta 3.8 vía RoxxSolver) ===== */
+const BEL_DATE="2026-12-08";
+const BEL_PJ=[
+ {k:"t",n:"Tierra",lin:"Ocre (Terrakourial)",aura:"+PA a aliados, −huida a enemigos",c:"#a0712b"},
+ {k:"a",n:"Aire",lin:"Esmeralda (Aerafal)",aura:"Escudo a aliados, erosión a enemigos",c:"#4f8f1d"},
+ {k:"e",n:"Agua",lin:"Turquesa (Aguabrial)",aura:"+crítico y cura a aliados que pegan dentro",c:"#1b6890"},
+ {k:"f",n:"Fuego",lin:"Púrpura (Ignemikhal)",aura:"+potencia a aliados, −curas a enemigos",c:"#b0332a"},
+ {k:"m",n:"Quinto",lin:"Marfil o Ébano",aura:"Marfil: +resistencias y −alcance. Ébano: +huida y +daño recibido",c:"#7038a8"}
+];
+const BEL_FR=[["20","1–39"],["40","40–59"],["60","60–79"],["80","80–109"],["110","110–129"],["130","130–159"],["160","160+"]];
+const BEL_SLOT=["Anillo","Anillo","Amuleto","Arma","Botas","Escudo","Capa","Cinturón","Sombrero"];
+/* Stuffs de Huzounet (d-bk.net) y copias en tu Dofusbook */
+const BEL_DBK={"20t":"15eMd","20a":"1MDqq","20e":"15YiO","20f":"1BGBW","20m":"1MJoO","40t":"1JLXf","40a":"1MDqN","40e":"1JLWH","40f":"1JLWu","40m":"1MJoQ","60t":"1JLaZ","60a":"1MDqP","60e":"1JLZP","60f":"1JLa3","60m":"1MJoV","80t":"15eMk","80a":"1MDqS","80e":"15Yil","80f":"1BGBa","80m":"1MJon","110t":"15eMl","110a":"1MDqW","110e":"15Yim","110f":"1BGBb","110m":"1Tgwv","130t":"15eMo","130a":"1MDqX","130e":"15Yin","130f":"1BGBc","130m":"1Tgwn","160t":"15eMp","160a":"1MDqY","160e":"15Yio","160f":"1BGBd","160m":"1Tgwh"};
+const BEL_MINE={"40t":"23803565-beliade-tierra-40","40a":"23803570-beliade-aire-40","40e":"23803576-beliade-agua-40","40f":"23803580-beliade-fuego-40","60t":"23803583-beliade-tierra-60","60a":"23803584-beliade-aire-60","60e":"23803585-beliade-agua-60","60f":"23803587-beliade-fuego-60","80t":"23803592-beliade-tierra-80","80a":"23803593-beliade-aire-80","80e":"23803594-beliade-agua-80","80f":"23803596-beliade-fuego-80"};
+/* h: set de Huzounet · o: variante del optimizador · hs/os: PA/PM/PO|vida|stat|potencia|daños|%crít|%res del equipo · g: ganancia estimada. * = set nuevo de La Fuente (solo cae en modo Aventura) */
+const BEL_SETS={"20t":{"h":["Anillo de pío verde","-","Amuleto de pío verde","-","Sandalias de pío verde","-","Capa de pío verde","Cinturón de pío verde","Sombrero de pío verde"],"o":["Anillo de satisfacción","Anillo De Boz Layt Yer","Amuleto de jalató","Martillo de jalató","Jalabotas","Escudo de jalató","Capa Jalosa","Cinturón de jalató","Sombrero de jalató"],"hs":"0/0/0|60|80|0|3|6|0","os":"2/0/0|195|100|25|13|0|0","g":null},"20a":{"h":["Anillo de pío amarillo","Anillo campestre","Amuleto de pío amarillo","-","Sandalias de pío amarillo","-","Capa de pío amarillo","Cinturón de pío amarillo","Sombrero de pío amarillo"],"o":["Anillo de satisfacción","Anillo campestre","Amuleto Blada","Varita de Liriel","Botas de esponja","Escudo de jalató","Alas galivernas*","Cinturón de esponja","Sombrero del Paletoso"],"hs":"0/0/1|80|110|0|6|3|0","os":"1/1/0|70|110|40|20|5|3","g":62},"20e":{"h":["Anillo de pío azul","Mos Kitano","Amuleto de pío azul","-","Sandalias de pío azul","-","Mochila de pequeño moskito","Cinturón de pío azul","Moskitogarruleto"],"o":["Anillo de satisfacción","Anillo de pío azul","Amuleto del moskito","Pala de esponja","Botas de potencia","Escudo de jalató","Alas galivernas*","Cintobermuda de campesino","Moskitogarruleto"],"hs":"0/0/0|60|155|0|7|0|0","os":"1/1/0|75|150|25|21|2|3","g":54},"20f":{"h":["Anillo de pío rojo","-","Amuleto de pío rojo","-","Sandalias de pío rojo","-","Capa de pío rojo","Cinturón de pío rojo","Sombrero de pío rojo"],"o":["Anillo de satisfacción","Anillo de pío rojo","Amuleto de pío rojo","Martillo salamandro*","Sandalias de pío rojo","Escudo de jalató","Alas galivernas*","Cinturón del hombre oso","Sombrero del hombre oso"],"hs":"0/0/1|60|90|0|6|3|0","os":"1/1/0|85|140|35|54|3|6","g":145},"20m":{"h":["Anillo campestre","Anillo de pío violeta","Amuleto de los campos","La Plantamaza de los Campos","Botas campestres","Escudo de lana experimental","Capucha de los campos","Cinturón florido","Sombrero campestre"],"o":["Anillo de satisfacción","Anillo de pío rojo","Amuleto de pío rojo","Chakrams galivernos*","Jalabotas","Escudo de jalató","Alas galivernas*","Cinturón del hombre oso","Sombrero del hombre oso"],"hs":"0/1/0|145|80|67|0|5|0","os":"1/1/0|110|115|65|0|3|6","g":21},"40t":{"h":["Kwakanillo de tierra","Anillo de pío verde","El Broche Celeste","Kwakhoja de tierra","Botas del director Grunob","Escudo abráknido","Kwapa de tierra","Kwakcinto de tierra","Kwakosombrero de tierra"],"o":["Abranillo","Anillo de satisfacción","Adorno de sombralma*","Hacha de dracornoque*","Sandalias de dragocampo*","Escudo de chafer infante","Abracapa","Sari de dragocampo*","El Oso"],"hs":"2/1/1|175|200|15|25|6|29","os":"4/1/1|175|50|85|60|13|13","g":37},"40a":{"h":["Anillo campestre","Kwakanillo de viento","El Broche Celeste","Kwakhoja de viento","Botas de Cúbitus","Escudo de esponja experimental","Kwapa de viento","Kwakcinto de viento","Kwakosombrero de viento"],"o":["Abranillo","Anillo de satisfacción","Adorno de sombralma*","Hoja de bwork","Botas del guardia real","Escudo de chafer infante","Capa de tofu loco","Cinturón de moloso","Dantgul"],"hs":"2/1/1|130|195|0|28|3|29","os":"3/3/1|145|200|20|40|0|4","g":42},"40e":{"h":["Kwakanillo de hielo","Anillo de pío azul","El Broche Celeste","Kwakhoja de hielo","Botas del director Grunob","Escudo Akwadala","Kwapa de hielo","Kwakcinto de hielo","Kwakosombrero de hielo"],"o":["Abranillo","Anillo de satisfacción","Adorno de sombralma*","Lanza de dragocampo*","Sandalias de dragocampo*","Escudo Akwadala","Abracapa","Cinturón de potencia","Casco nuez"],"hs":"2/1/1|170|200|15|26|5|36","os":"4/1/1|280|100|50|51|13|17","g":37},"40f":{"h":["Anillo de pío rojo","Kwakanillo de llamas","El Broche Celeste","Kwakhoja de llamas","Botas del director Grunob","Coraza real de jalató","Kwapa de llamas","Kwakcinto de llamas","Kwakosombrero de llamas"],"o":["Abranillo","Anillo de satisfacción","Adorno de sombralma*","Martillo salamandro*","Sandalias de dragocampo*","Coraza real de jalató","Abracapa","Sari de dragocampo*","Shako"],"hs":"2/1/1|180|205|15|25|3|32","os":"4/1/1|190|80|55|67|13|16","g":43},"40m":{"h":["Anillo bola","Jamonillo","Amuleto de Rapiat","Guadaña del director Grunob","Botas del director Grunob","Escudo de chafer infante","Capa cerilla","Cinturón del director Grunob","Sombrero del director Grunob"],"o":["Abranillo","Anillo de satisfacción","Adorno de sombralma*","Lanza de dragocampo*","Sandalias de dragocampo*","Escudo de chafer infante","Capa de tofu loco","Sari de dragocampo*","Diadema de sombralma*"],"hs":"2/1/2|175|40|160|8|0|0","os":"3/3/1|155|60|130|9|16|17","g":43},"60t":{"h":["Anillo de guerrero albuereño","Kwakanillo de tierra","Amuleto de guerrero albuereño","Kwakhoja de tierra","Zapatos de Bina Quinjo","Escudo abráknido","Kwapa de tierra","Kwakcinto de tierra","Caparasombrero"],"o":["Abranillo","Anillo de guerrero albuereño","Abramú","Hacha de milubo","Zapatos de Bina Quinjo","Escudo del Báwbawo","Capa Fulgurante","Cinturón fulgurante","Casco de chafer"],"hs":"3/1/0|280|265|0|28|3|22","os":"5/1/2|440|145|0|62|13|0","g":28},"60a":{"h":["Alianza Airedala","Kwakanillo de viento","Amuleto Airedala","Dagas Airedala","Geta de Airedala","Escudo Airedala","Kwapa de viento","Kwakcinto de viento","Kwakosombrero de viento"],"o":["Abranillo","Anillo de satisfacción","Abramú","Hoja de bwork","Calcetines de los Scarratero","Klum","Capa de tofu loco","Cinturón fulgurante","Casco de chafer"],"hs":"3/1/0|275|315|0|19|6|37","os":"5/3/1|320|135|20|45|9|6","g":23},"60e":{"h":["Anillo de guerrero albuereño","Gelanillo","Amuleto de guerrero albuereño","Bastón Akwadala","Botas del director Grunob","Escudo Akwadala","Capa Akwadala","Cinturón Akwadala","Caparasombrero"],"o":["Mitón de los Scarratero","Abranillo","Abramú","Pala Zebuth","Calcetines de los Scarratero","Escudo del Báwbawo","Capa Fulgurante","Cinturón fulgurante","Casco de chafer"],"hs":"4/1/1|360|195|15|16|5|12","os":"5/1/3|405|95|55|61|23|0","g":34},"60f":{"h":["Gelanillo","Kwakanillo de llamas","Amuleto de Ravelaca","Kwakhoja de llamas","Botas del director Grunob","Coraza real de jalató","Kwapa de llamas","Kwakcinto de llamas","Caparasombrero"],"o":["Abranillo","Gelanillo","Abramú","Martillo salamandro*","Justosotas","Coraza real de jalató","Abracapa","Gelaturón","Casco de chafer"],"hs":"4/1/0|215|165|15|25|3|25","os":"5/1/2|360|140|15|69|12|6","g":40},"60m":{"h":["Gelanillo","Jamonillo","Cofrellar","Cizalla para cortar setos de Wobot","Cofrotas","Escudo de chafer infante","Vegacapa","Cinturón de cofrestidad","Cascofre"],"o":["Mitón de los Scarratero","Abranillo","Abramú","Javiador","Calcetines de los Scarratero","Escudo de chafer infante","Capa de tofu loco","Cinturón fulgurante","Casco de chafer"],"hs":"3/1/2|275|0|185|12|9|0","os":"4/3/2|345|120|95|17|18|0","g":40},"80t":{"h":["Pulsera Mágica de Farle","Gelanillo","Amuleto Tierradala","Horca de Farle","Zuecos de Farle","Escudo Tierradala","Capa Tierradala","Farlacinto","Sombrero Tierradala"],"o":["Blopanillo Reineta Real","Abranillo","Amublop Reineta Real","Hacha de milubo","Bloptas Reineta Real","Escudo Tierradala","Abracapa","Blopinturón Reineta Real","Casco de chafer"],"hs":"4/1/1|470|355|30|14|7|62","os":"5/1/2|455|230|0|54|21|15","g":7},"80a":{"h":["Gelanillo","Alianza Airedala","Amuleto Airedala","Dagas Airedala","Geta de Airedala","Ftalmo","Capa del desierto","Tanga de yenaparda","Fenextero"],"o":["Blopanillo Coco Real","Abranillo","Amublop Coco Real","Dagas Airedala","Bloptas Coco Real","Escudo Airedala","Capa de tofu loco","Blopinturón Coco Real","Casco de chafer"],"hs":"4/1/3|380|355|0|26|6|23","os":"4/3/2|410|300|0|26|20|21","g":10},"80e":{"h":["Gelanillo","Pulsera Mágica de Shika","Espiga de Shika","Hoja de jefe cocodrail","Zuecos de Shika","Escudo de jefe cocodrail","Capa de Shika","Cinturón de jefe cocodrail","Sombrero de jefe cocodrail"],"o":["Abranillo","Blopanillo Índigo Real","Amublop Índigo Real","Hacha de Mantícoro","Bloptas Índigo Real","Doritoscudo","Abracapa","Blopinturón Índigo Real","Casco de chafer"],"hs":"4/1/1|355|290|25|5|0|69","os":"5/1/2|350|210|40|55|23|11","g":30},"80f":{"h":["Anillo Pulío","Gelanillo","El Flan de Estrellas","El Arco Astral","Botas de Judini","Escudo de Judini","Capa de Elya Wood","Gelaturón","Máscara de Judini"],"o":["Blopanillo Guinda Real","Abranillo","Amublop Guinda Real","La Pala Gorda","Bloptas Guinda Real","Doritoscudo","Abracapa","Blopinturón Guinda Real","Casco de chafer"],"hs":"4/1/4|330|295|15|31|16|16","os":"5/1/2|450|210|40|61|19|8","g":13},"80m":{"h":["Blopanillo Multicolor Real","Gelanillo","Amublop Multicolor Real","Martillito de jalatranki","Bloptas Multicolor Real","Doritoscudo","Capa de jalatranki","Blopinturón Multicolor Real","Sombrero de jalatranki"],"o":["Abranillo","Gelanillo","Abramú","Bastón del Wey Wabbit","Botas de Trankitronko","Escudo de jefe cocodrail","Capa Huchina","Poderoso cinturón fulgurante","Corona del Wey Wabbit"],"hs":"4/1/1|630|100|185|25|8|24","os":"5/1/1|840|70|15|16|3|95","g":73},"110t":{"h":["Pulsera Mágica de Farle","Gelanillo","Torque Ancestral","Horca de Farle","Zuecos de Farle","Escudo Tierradala","Abrakapa Ancestral","Farlacinto","Abracaska Ancestral"],"o":["Guante de la Rata Negra","Abranillo","Amuleto de cascasauriador","Garra Rosa","Botas de la Rata Negra","Escudo Tierradala","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Máscara de la Rata Negra"],"hs":"4/1/0|770|365|50|23|7|75","os":"4/3/1|710|300|15|97|28|26","g":27},"110a":{"h":["Gelanillo","Anillo de Dragocerdo","Collar de Dragocerdo","Cuchillos sangrientos de Ortimus Contrari","Zapatillas de Dragocerdo","Ftalmo","Capa del desierto","Tanga de yenaparda","Fenextero"],"o":["Anillo de rata brakmariana","Guante de la Rata Negra","Collar de la Rata Negra","Cuerbokhoja","Cuerbotas","Doritoscudo","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Cuerbosombrero"],"hs":"4/2/3|570|290|90|17|10|17","os":"4/2/2|870|290|50|77|26|13","g":18},"110e":{"h":["Gelanillo","Anillo Ancestral","Torque Ancestral","Hoja de jefe cocodrail","Zuecos de Shika","Escudo de jefe cocodrail","Abrakapa Ancestral","Cinturón de jefe cocodrail","Sombrero de jefe cocodrail"],"o":["Anillo tejido","Abranillo","Collar de Naganita","Naginata de Naganita","Botas sedosas","Escudo Rano","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Tocado de la nacilandera"],"hs":"4/1/1|660|340|25|16|0|96","os":"5/2/2|720|310|0|89|25|38","g":43},"110f":{"h":["Anillo Pulío","Gelanillo","Collar de la Rata Blanca","El Arco Astral","Botas de Judini","Escudo de Judini","Capa de Elya Wood","Gelaturón","Máscara de Judini"],"o":["Abranillo","Guante de la Rata Blanca","Collar de la Rata Blanca","Ropera de la Rata Blanca","Botas de la Rata Blanca","Escudo Fuegodala","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Cubrecabezas de la Rata Blanca"],"hs":"4/1/4|460|315|15|35|16|16","os":"5/3/3|850|280|0|76|14|17","g":32},"110m":{"h":["Anillo zurcapulgoso","Gelanillo","Collar zurcapulgoso","Dagas Maydhyn China","Botas de berserkofre","Derma Thólobo","Capa zurcapulgosa","Cinturón de berserkofre","Casco de berserkofre"],"o":["Abranillo","Gelanillo","Insignia pacificadora","Hacha del Minotauroro","Botas de Trankitronko","Escudojo de Musha","Capa Huchina","Cinturón del Minotauroro","MinotauKorno"],"hs":"4/2/2|1010|360|0|0|11|16","os":"5/1/3|1180|0|50|0|9|106","g":60},"130t":{"h":["Anillo de Maxilubo","Gelanillo","Torque Ancestral","Dagas de dragohuevo","Botas de Maxilubo","Escudo Tierradala","Abrakapa Ancestral","Cinturón de Maxilubo","Abracaska Ancestral"],"o":["Anillo de satisfacción","Abranillo","Amuleto del Renuevo","Katana de la roca","Botas de wabbit lobo","Escudo de los salteadorillos","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Solomonk"],"hs":"5/1/2|1280|380|25|41|10|73","os":"5/2/2|650|275|25|112|28|21","g":8},"130a":{"h":["Gelanillo","Anillo de Dragocerdo","Collar de Dragocerdo","Dagas de dragohuevo","Zapatillas de Dragocerdo","Ftalmo","Capacterro","Cacturón","Cascterro"],"o":["Anillo de wabbit céfalo","Anillo de satisfacción","Amuleto de wabbit céfalo","Katana de la tempestad","Botas de wabbit céfalo","Escudo de los salteadorillos","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Solomonk"],"hs":"5/1/2|970|260|90|38|25|31","os":"5/2/3|860|295|25|114|28|20","g":19},"130e":{"h":["Gelanillo","Anillo Ancestral","Torque Ancestral","Hacha de guerrero zoth","Botas de Jalamut Real","Derma Thólobo","Abrakapa Ancestral","Cinturón de Jalamut Real","Tocado de Jalamut Real"],"o":["Abranillo","Alianza mutesca","Amuleto de Jalamut Real","Katana de la marea","Botas de Jalamut Real","Escudo Rano","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Tocado de Jalamut Real"],"hs":"5/1/2|1300|330|10|54|3|53","os":"5/2/1|810|330|0|118|26|22","g":21},"130f":{"h":["Alianza de Elya Wood","Gelanillo","Talismán de Elya Wood","Dagas de dragohuevo","Botas de Jalamut Real","Derma Thólobo","Capa de Elya Wood","Cinturón de Jalamut Real","Tocado de Jalamut Real"],"o":["Abranillo","Pestrunillo","Amuleto de Jalamut Real","Katana de la llama","Botas de Jalamut Real","Escudo de los salteadorillos","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Tocado de Jalamut Real"],"hs":"5/1/4|1050|370|0|41|6|47","os":"5/2/1|800|305|0|118|30|10","g":19},"130m":{"h":["Gelanillo","Anillo ceremonial del Amo de las Ratas","La Hoja de Primavera","Hacha de guerrero zoth","Botas Ceremoniales del Amo de las Ratas","Ftalmo","Escupefuegos firefux","Cinturón ceremonial del Amo de las Ratas","Corona de Tofu Real"],"o":["Anillo de dragohuevo","Alianza de Elya Wood","Collar del Minotauroro","Pala dragohuevo","Botas del Minotauroro","Loto de Nenúflor","Capa Huchina","Cinturón del Minotauroro","Casco de dragohuevo"],"hs":"4/2/5|1410|320|20|37|8|59","os":"4/1/1|1530|75|100|0|9|176","g":44},"160t":{"h":["Anillo de Maxilubo","Anillo de Lario","Amuleto de Lario","Dagas de dragohuevo","Botas de Maxilubo","Escudo Tierradala","Capa de Lario","Cinturón de Maxilubo","Bandana de espiritasesino"],"o":["Anillo de Mandrin","Anillo de Lario","Amuleto de Lario","Katana de espiritasesino","Botas de Lario","Escudo de los Aludem","Poderosa capa fulgurante","Poderoso cinturón fulgurante","Bandana de espiritasesino"],"hs":"5/1/3|1530|460|5|64|24|37","os":"5/3/2|1340|370|30|92|41|13","g":14},"160a":{"h":["Gelanillo","Anillo de Lario","Amuleto de Lario","Dagas de dragohuevo","Botas de Lario","Ftalmo","Capacterro","Cacturón","Cascterro"],"o":["Mitón de Katigrú","Anillo de Frigostina","Amuleto de Frigostina","Katana de espiritasesino","Patas de Katigrú","Ariete del Jalamut Real","Capa de Katigrú","Cinturón de Frigostina","Bandana de espiritasesino"],"hs":"5/1/4|1240|330|30|65|30|31","os":"4/2/2|1755|535|25|60|63|56","g":37},"160e":{"h":["Gelanillo","Pulsera del Minotot","Collar del Minotot","Hacha de guerrero zoth","Botas de Jalamut Real","Derma Thólobo","Capa de Minotot","Cinturón de Jalamut Real","Tocado de Jalamut Real"],"o":["Pulsera del Minotot","Mitón de Katigrú","Collar del Minotot","Katana de la marea","Patas de Katigrú","Esfera de agua","Capa de Katigrú","Cinturón del Minotot","Sombrero Ken"],"hs":"5/1/3|1480|355|40|69|11|13","os":"4/1/2|1630|530|105|80|36|62","g":28},"160f":{"h":["Anillo de Obsidiantre","Gelanillo","Amuleto de Obsidiantre","Dagas de dragohuevo","Botas de Jalamut Real","Derma Thólobo","Capa de Obsidiantre","Cinturón de Jalamut Real","Tocado de Jalamut Real"],"o":["Mitón de Katigrú","Pulsera del Minotot","Collar del Minotot","Katana de espiritasesino","Patas de Katigrú","Pupila de majaro","Capa de Katigrú","Cinturón del Minotot","Bandana de espiritasesino"],"hs":"5/1/3|1370|415|0|60|9|17","os":"4/2/3|1820|540|55|44|42|40","g":33},"160m":{"h":["Gelanillo","Anillo de Kumijo","La Hoja de Primavera","Rizoma de Tynril","Getas de las tumbas","Pupila de majaro","Escupefuegos firefux","Cinturón ceremonial del Amo de las Ratas","Tocado de Tynril"],"o":["Anillo pulido de malter","Anillo de dragohuevo","Collar Yar","Guadaña enraizada de malter","Botas crepitantes de malter","Escudo de yokomainu","Capa Huchina","Slip Hii","Casco de dragohuevo"],"hs":"4/2/6|1530|330|10|20|15|57","os":"3/2/2|2010|125|65|0|15|170","g":57}};
+const BEL_CHECK=[
+ ["Antes del 8 de diciembre",[
+  ["pre-cupo","Comprar los cupos de personaje","Black Friday: salen más baratos"],
+  ["pre-kam","Juntar kamas para los sets de 20 a 80","Se compran o craftean 4 elementos a la vez"],
+  ["pre-cft","Craftear botas y cinturones de cada franja","Zapatero 180 y zapateromago 150: los haces tú y los magueas"],
+  ["pre-40","Dejar listos los 4 sets de nivel 40","Kwak de cada elemento, Botas del director Grunob, El Broche Celeste"],
+  ["pre-60","Dejar listos los 4 sets de nivel 60",""],
+  ["pre-nom","Nombres de los 5 PJ",""],
+  ["pre-fu","Guardar los sets de zona de La Fuente","Son ingrediente de los sets de nivel 200 de La Fuente: no los rompas"]]],
+ ["Día 1 y La Fuente",[
+  ["d1-cre","Crear las 5 Belíades con su linaje","Ocre, Esmeralda, Turquesa, Púrpura y el quinto en Marfil o Ébano"],
+  ["d1-tut","Tutorial de clase",""],
+  ["d1-nau","Set de náufragos dieceros","9 piezas de nivel 3 a 10, sale en las misiones de La Fuente"],
+  ["fu-zon","Historia de La Fuente zona por zona","Cada zona pide terminar su misión y su mazmorra en modo Aventura para abrir la siguiente"],
+  ["fu-sets","Sets de zona de nivel 15 a 40","Galiverno, dracornoque, sombralmas, prismántico, dragocampo y salamandro"],
+  ["fu-dof","Dofus de la Fuente","Nivel 40: +5% de experiencia y +30% de resistencias bajo 50% de vida"],
+  ["fu-zuh","Zuhul en modo Aventura al final de cada zona",""]]],
+ ["Dofus de la aventura",[
+  ["df-fu","Dofus de la Fuente","Versión mejorada en enero de 2027"],
+  ["df-cen","Dofus plateado centelleante",""],
+  ["df-dok","Dokoko",""],
+  ["df-zan","Dofus zanahowia",""],
+  ["df-esm","Dofus Esmeralda",""],
+  ["df-pur","Dofus Púrpura",""],
+  ["df-vig","Dofus de los vigilantes",""],
+  ["df-tur","Dofus Turquesa","Quizás"]]],
+ ["Linajes",[
+  ["ln-xp","La XP de linaje sale solo peleando","Las misiones, logros y pergaminos no suben el linaje: si el quinto alterna Marfil y Ébano, reparte esa XP"],
+  ["ln-2","Linaje 2 en los 5 PJ","Abre el hechizo de linaje: 6 PA, 1 vez por combate"],
+  ["ln-4","Linaje 4 en los 5 PJ","El hechizo baja a 5 PA"],
+  ["ln-6","Linaje 6 en los 5 PJ","4 PA y relanzamiento de 6 turnos"]]]
+];
+const belGet=()=>({pj:BEL_PJ.map(p=>({n:"",lv:1,ll:1})),chk:{},v:{},own:{},sel:"t",fr:"20",...get("tk-bel",{})});
+const belPut=s=>put("tk-bel",s);
+const belStat=s=>{if(!s)return"";const [ap,v,st,pot,d,cc,res]=s.split("|");const [a,m,po]=ap.split("/");return "+"+a+" PA · +"+m+" PM · +"+po+" alc · "+v+" vida · "+st+" stat · "+pot+" pot · "+d+" daños · "+cc+"% crít · "+res+"% res"};
+function belFrOf(lv){let f="20";BEL_FR.forEach(([k])=>{if(lv>=+k)f=k});return f}
+function bel(){
+  const s=belGet(),box=$("belv");if(!box)return;box.textContent="";
+  /* Cabecera y equipo */
+  const hd=el("section","card"),h=el("div","blh"),ht=el("div");
+  ht.append(el("h2",null,"Aventura Belíades"),el("p",null,"Cinco Belíades, una por linaje: las auras de linajes distintos se suman y las del mismo linaje no. Sets base de Huzounet y una variante del optimizador con los datos de la beta 3.8."));
+  const dd=Math.ceil((new Date(BEL_DATE+"T12:00:00")-new Date())/864e5),cd=el("div","blcd");cd.append(el("b",null,dd>0?String(dd):"¡Ya!"),el("span",null,dd>0?(dd===1?"día para el 8 de diciembre":"días para el 8 de diciembre"):"Salieron el 8 de diciembre"));
+  h.append(ht,cd);hd.append(h);
+  const tm=el("div","blteam");
+  BEL_PJ.forEach((p,i)=>{const q=s.pj[i]||(s.pj[i]={n:"",lv:1,ll:1}),c=el("div","blpj");c.style.setProperty("--c",p.c);
+    const nm=el("input");nm.type="text";nm.maxLength=24;nm.placeholder="Belíade "+p.n.toLowerCase();nm.value=q.n||"";nm.setAttribute("aria-label","Nombre del PJ de "+p.n);nm.onchange=()=>{q.n=nm.value.trim();belPut(s)};
+    const nb=el("div","blnum"),l1=el("label",null,"Nivel"),lv=el("input");lv.type="number";lv.min=1;lv.max=200;lv.value=q.lv||1;lv.onchange=()=>{q.lv=Math.min(200,Math.max(1,+lv.value||1));belPut(s);bel()};l1.append(lv);
+    const l2=el("label",null,"Linaje"),ll=el("select");for(let n=1;n<=6;n++){const o=el("option",null,String(n));o.value=n;ll.append(o)}ll.value=q.ll||1;ll.onchange=()=>{q.ll=+ll.value;belPut(s)};l2.append(ll);nb.append(l1,l2);
+    const fr=belFrOf(q.lv||1),k=fr+p.k,mode=p.k==="m"?(+fr<80?"daños fijos y críticos":"full vida, pega con Épée Opaline"):"";
+    c.append(el("small",null,p.n+" · "+p.lin),nm,el("em",null,p.aura+(mode?". Ahora: "+mode:"")),nb);
+    const go=el("button","ghost","Ver su set de "+BEL_FR.find(f=>f[0]===fr)[1]);go.type="button";go.onclick=()=>{s.sel=p.k;s.fr=fr;belPut(s);bel();$("blsets").scrollIntoView({behavior:"smooth",block:"start"})};c.append(go);
+    tm.append(c)});
+  hd.append(tm);box.append(hd);
+  /* Checklist */
+  const ck=el("section","card"),cg=el("div","blchk");ck.append(el("h2",null,"Checklist de la aventura"));
+  BEL_CHECK.forEach(([t,items])=>{const col=el("div"),u=el("ul","blck");col.append(el("h3","rsub",t));
+    const done=items.filter(([id])=>s.chk[id]).length;col.firstChild.textContent=t+" · "+done+"/"+items.length;
+    items.forEach(([id,txt,sub])=>{const li=el("li"),lb=el("label"),c=el("input","cb");c.type="checkbox";c.checked=!!s.chk[id];c.style.setProperty("--c","var(--ok)");
+      c.onchange=()=>{if(c.checked)s.chk[id]=1;else delete s.chk[id];belPut(s);bel()};
+      const sp=el("span",null,txt);if(sub)sp.append(el("small",null,sub));lb.append(c,sp);li.append(lb);u.append(li)});
+    col.append(u);cg.append(col)});
+  ck.append(cg,el("p","blnote","Para las misiones de cada Dofus sigue Torrente Arcano o Dofus pour les Noobs: los niveles mínimos los confirmas ahí."));box.append(ck);
+  /* Sets por franja */
+  const ss=el("section","card");ss.id="blsets";ss.append(el("h2",null,"Sets por franja"));
+  const sp=el("div","blsel");BEL_PJ.forEach(p=>{const b=el("button","chip",p.n);b.type="button";b.style.setProperty("--c",p.c);b.setAttribute("aria-pressed",s.sel===p.k);b.onclick=()=>{s.sel=p.k;belPut(s);bel()};sp.append(b)});
+  const sf=el("div","blsel");BEL_FR.forEach(([k,l])=>{const b=el("button","chip","Nv "+l);b.type="button";b.setAttribute("aria-pressed",s.fr===k);b.onclick=()=>{s.fr=k;belPut(s);bel()};sf.append(b)});
+  ss.append(sp,sf);
+  const key=s.fr+s.sel,d=BEL_SETS[key],P=BEL_PJ.find(p=>p.k===s.sel),five=s.sel==="m",tank=five&&+s.fr>=80;
+  const use=s.v[key]||(five?"o":"h");
+  const g=el("div","blgrid");g.style.setProperty("--c",P.c);
+  [["h",five?"Huzounet multi":"Base Huzounet",null],["o",tank?"Full vida (optimizador)":five?"Críticos y daños fijos (optimizador)":"Variante con más PA (optimizador)",d.g]].forEach(([v,t,gain])=>{
+    const col=el("div","blcol"+(use===v?" use":"")),h3=el("h3",null,t);
+    if(v==="o"&&gain!=null&&!five)h3.append(el("small",null,(gain>0?"+":"")+gain+"% daño estimado"));
+    const ub=el("button",use===v?"chip":"ghost",use===v?"En uso":"Usar este");ub.type="button";if(use===v)ub.setAttribute("aria-pressed","true");ub.onclick=()=>{s.v[key]=v;belPut(s);bel()};
+    col.append(h3,el("div","blst",belStat(d[v+"s"])));
+    d[v].forEach((n,i)=>{if(n==="-")return;const r=el("label","blit"),c=el("input","cb"),ok=key+"|"+n;c.type="checkbox";c.checked=!!s.own[ok];c.style.setProperty("--c",P.c);c.title="Ya lo tengo";
+      c.onchange=()=>{if(c.checked)s.own[ok]=1;else delete s.own[ok];belPut(s);bel()};const nm=el("span",null,n.replace("*",""));if(n.endsWith("*"))nm.append(el("span","fu","La Fuente"));r.append(el("i",null,BEL_SLOT[i]),nm,c);col.append(r)});
+    col.append(ub);g.append(col)});
+  ss.append(g);
+  const lk=el("div","bllinks"),a1=el("a",null,"Stuff de Huzounet en Dofusbook");a1.href="https://d-bk.net/fr/d/"+BEL_DBK[key];a1.target="_blank";a1.rel="noopener";lk.append(a1);
+  if(BEL_MINE[key]){const a2=el("a",null,"Tu copia en Dofusbook");a2.href="https://www.dofusbook.net/desktop/es/equipement/private/"+BEL_MINE[key]+"/objets";a2.target="_blank";a2.rel="noopener";lk.append(a2)}
+  ss.append(lk);
+  ss.append(el("p","blnote",(five?(tank?"Desde el 80 el quinto va full vida: Épée Opaline pega daño neutro según sus PV. Magueo a vida. ":"Hasta el 80 el quinto juega críticos y daños fijos con los hechizos de mejor elemento. "):"El % de daño es una estimación de mi optimizador: cuenta PA, PM, stats, potencia, daños, críticos y vida, sin exos ni magueo. Desde el 110 la variante pierde mucha vida: ahí la base de Huzounet es más segura. ")+"Las piezas de La Fuente solo caen en modo Aventura. Huzounet a veces usa piezas unos niveles sobre la franja."));
+  box.append(ss);
+  /* Lista de compras de la franja */
+  const sh=el("section","card"),cnt={};
+  BEL_PJ.forEach(p=>{const k=s.fr+p.k,dd=BEL_SETS[k],u=s.v[k]||(p.k==="m"?"o":"h");dd[u].forEach(n=>{if(n==="-")return;const c=cnt[n]||(cnt[n]={n:0,got:0});c.n++;if(s.own[k+"|"+n])c.got++})});
+  const fl=BEL_FR.find(f=>f[0]===s.fr)[1],items=Object.entries(cnt).sort((x,y)=>(x[1].got>=x[1].n)-(y[1].got>=y[1].n)||y[1].n-x[1].n||x[0].localeCompare(y[0],"es")),left=items.filter(([,c])=>c.got<c.n).length;
+  sh.append(el("h2",null,"Lista de compras · Nv "+fl+" · los 5 PJ"),el("p","blnote",left?"Faltan "+left+" piezas distintas. Se marcan solas al tildarlas en cada set.":"Tienes todo lo de esta franja."));
+  const ul=el("ul","blshop");items.forEach(([n,c])=>{const li=el("li",c.got>=c.n?"got":null),t=el("span",null,n.replace("*","")+(n.endsWith("*")?" · drop de La Fuente":""));li.append(t,el("b",null,(c.got?c.got+"/":"")+"×"+c.n));ul.append(li)});
+  sh.append(ul);box.append(sh);
+}
 /* Vistas */
-function view(){const v=(location.hash||"#semana").slice(1);["semana","almanax","crianza","suenos","registro","kamas","links"].forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"))}
+function view(){const v=(location.hash||"#semana").slice(1);["semana","almanax","crianza","suenos","beliades","registro","kamas","links"].forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"))}
 addEventListener("hashchange",view);
 const tb=$("theme"),modes=["auto","claro","oscuro"];let tm=get("tk-tema","auto");
 const ap=()=>{const r=document.documentElement;if(tm==="auto")r.removeAttribute("data-theme");else r.dataset.theme=tm==="claro"?"light":"dark";tb.textContent="Tema: "+tm;put("tk-tema",tm);if(ov){const q=ov.document.documentElement;if(r.dataset.theme)q.dataset.theme=r.dataset.theme;else q.removeAttribute("data-theme")}};
@@ -1605,7 +1760,7 @@ tb.onclick=()=>{tm=modes[(modes.indexOf(tm)+1)%3];ap()};ap();
 $("almslot").replaceWith(tslot("alm","lg"));$("snico").replaceWith(tslot("sue","lg"));
 const sd=$("dates");sd.append(...SPECIAL.filter(x=>x.d>=iso(new Date())&&!x.hide).map(x=>{const d=el("span","date");d.append(el("b",null,x.l)," "+x.t);return d}));
 $("linkg").append(...LINKS.map(([t,l])=>{const c=el("section","card");c.append(el("h2",null,t));const g=el("div","lgrid");l.forEach(([n,d,u])=>{const a=el("a","lk");a.href=u;a.target="_blank";a.rel="noopener";a.append(el("b",null,n),el("span",null,d),el("small",null,new URL(u).hostname.replace("www.","")));g.append(a)});c.append(g);return c}));
-nstate();view();board();ofr();log();today();tick();cri();resumen();sn();syncUi();syncNow();
+nstate();view();board();ofr();log();today();tick();cri();resumen();sn();bel();syncUi();syncNow();
 let dayNow=iso(new Date()),almNow=almDay();
 setInterval(()=>{tick()},1000);
 setInterval(()=>{const d=iso(new Date());if(d!==dayNow){if(iso(wk)===iso(monOf(new Date(dayNow+"T12:00:00"))))wk=monOf(new Date());dayNow=d;if(ovNote)ovNote.value=get("tk-nota-"+d,"");refresh()}else{const a=almDay();if(a!==almNow){if(ed===almNow)ed=a;almNow=a;refresh()}else today()}},60000);
