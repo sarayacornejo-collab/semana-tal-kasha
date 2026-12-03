@@ -1816,7 +1816,7 @@ function bel(){
   const lc=el("section","card flat");lc.id="bllista";
   const lh=el("div","hh");lh.append(el("h2","sect","Lista completa · todas las franjas"),el("b",null,got+"/"+tot));lc.append(lh);
   lc.append(el("p","blnote",tot+" unidades de "+all.length+" piezas distintas · "+got+" las tienes · "+mgd+" maguadas. Cada PJ cuenta una vez por pieza aunque la use en varias franjas. \"Tengo\" es el mismo de los sets: marcarlo acá lo marca allá. Usa el set que tengas en uso en cada franja."));
-  const lf=s.lf||"todas",fc=el("div","blsel");[["todas","Todas"],["faltan","Me faltan"],["sinmag","Tengo sin maguear"]].forEach(([k,l])=>{const b=el("button","chip",l);b.type="button";b.setAttribute("aria-pressed",lf===k);b.onclick=()=>{s.lf=k;belPut(s);bel();$("bllista").scrollIntoView({block:"start"})};fc.append(b)});lc.append(fc);
+  const lf=s.lf||"todas",fc=el("div","blsel");[["todas","Todas"],["faltan","Me faltan"],["sinmag","Tengo sin maguear"]].forEach(([k,l])=>{const b=el("button","chip",l);b.type="button";b.setAttribute("aria-pressed",lf===k);b.onclick=()=>{s.lf=k;belPut(s);bel();$("bllista").scrollIntoView({block:"start"})};fc.append(b)});const lq=el("input","zq");lq.type="search";lq.placeholder="Buscar pieza por nombre";lq.setAttribute("aria-label","Buscar pieza");lq.value=window._blq||"";lq.style.maxWidth="360px";fc.append(lq);lc.append(fc);
   const tb=el("div","tw"),t=el("table","bllt"),th=el("thead"),hr=el("tr");["Nv","Pieza","Cant.","Tengo","Maguada","Ranura","Para quién","Franjas"].forEach(x=>hr.append(el("th",null,x)));th.append(hr);t.append(th);const bd=el("tbody");
   all.filter(o=>lf==="faltan"?!has(o):lf==="sinmag"?has(o)&&!mg[o.nm]:true).forEach(o=>{const tr=el("tr",has(o)?(mg[o.nm]?"got mag":"got"):null);
     const c1=el("input","cb");c1.type="checkbox";c1.checked=has(o);c1.style.setProperty("--c","var(--ok)");c1.setAttribute("aria-label","Tengo "+o.nm);c1.onchange=()=>{o.keys.forEach(x=>{if(c1.checked)s.own[x]=1;else delete s.own[x]});belPut(s);bel()};
@@ -1824,6 +1824,8 @@ function bel(){
     const td=x=>{const d=el("td");d.append(x);return d},nm=el("span");nm.append(belCp(o.nm));if(o.fu)nm.append(el("span","fu"," La Fuente"));
     tr.append(el("td","mono",String(o.min)),td(nm),el("td","mono","×"+o.pj.size),td(c1),td(c2),el("td",null,o.slot),el("td",null,BEL_PJ.filter(p=>o.pj.has(p.k)).map(p=>p.n).join(", ")),el("td","mono",[...o.fr].sort((a,b)=>a-b).join(" / ")));bd.append(tr)});
   t.append(bd);tb.append(t);lc.append(tb);box.append(lc);
+  const nz=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const lfil=()=>{const q=nz(lq.value.trim());window._blq=lq.value;bd.querySelectorAll("tr").forEach(r=>{r.hidden=!!q&&!nz(r.cells[1].textContent).includes(q)})};lq.oninput=lfil;lfil();
 }
 /* Vistas */
 function view(){const v=(location.hash||"#semana").slice(1);["semana","almanax","crianza","suenos","beliades","registro","kamas","links"].forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"))}
