@@ -594,6 +594,12 @@ footer{padding-top:6px}
 .blshop li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-bottom:1px dashed var(--line);font-size:.86rem}
 .blshop li b{font:700 .86rem var(--f-m);color:var(--orange)}
 .blshop li.got{opacity:.5}
+.bllt td{vertical-align:middle}
+.bllt tr.got td{color:var(--mute)}
+.bllt tr.got.mag td{opacity:.55}
+.bllt .fu{font-size:.66rem;color:var(--t-sue);font-weight:700;margin-left:4px}
+.bllt .cb{margin:0}
+
 .blrt{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--sunk)}
 .blrt.beta{border-style:dashed;border-color:var(--t-sue)}
 .blrt>summary{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:9px 12px;cursor:pointer;list-style:none}
@@ -1796,6 +1802,23 @@ function bel(){
   sh.append(el("h2",null,"Lista de compras · Nv "+fl+" · los 5 PJ"),el("p","blnote",left?"Faltan "+left+" piezas distintas. Se marcan solas al tildarlas en cada set.":"Tienes todo lo de esta franja."));
   const ul=el("ul","blshop");items.forEach(([n,c])=>{const li=el("li",c.got>=c.n?"got":null),t=el("span",null,n.replace("*","")+(n.endsWith("*")?" · drop de La Fuente":""));li.append(t,el("b",null,(c.got?c.got+"/":"")+"×"+c.n));ul.append(li)});
   sh.append(ul);box.append(sh);
+  /* Lista completa: todas las franjas y los 5 PJ, consolidada */
+  const mg=s.mag||(s.mag={}),occ={};
+  BEL_FR.forEach(([fr])=>BEL_PJ.forEach(p=>{const k=fr+p.k,dd=BEL_SETS[k];if(!dd)return;const u=s.v[k]||(p.k==="m"?"o":"h");dd[u].forEach((n,i)=>{if(n==="-")return;const nm=n.replace("*",""),o=occ[nm]||(occ[nm]={nm,fu:n.endsWith("*"),slot:BEL_SLOT[i],pj:new Set(),fr:new Set(),keys:[],min:+fr});o.pj.add(p.k);o.fr.add(fr);o.keys.push(k+"|"+n);o.min=Math.min(o.min,+fr)})}));
+  const all=Object.values(occ).sort((a,b)=>a.min-b.min||a.slot.localeCompare(b.slot,"es")||a.nm.localeCompare(b.nm,"es"));
+  const has=o=>o.keys.every(x=>s.own[x]);
+  const tot=all.reduce((a,o)=>a+o.pj.size,0),got=all.filter(has).reduce((a,o)=>a+o.pj.size,0),mgd=all.filter(o=>mg[o.nm]).reduce((a,o)=>a+o.pj.size,0);
+  const lc=el("section","card");lc.id="bllista";
+  const lh=el("div","hh");lh.append(el("h2","sect","Lista completa · todas las franjas"),el("b",null,got+"/"+tot));lc.append(lh);
+  lc.append(el("p","blnote",tot+" unidades de "+all.length+" piezas distintas · "+got+" las tienes · "+mgd+" maguadas. Cada PJ cuenta una vez por pieza aunque la use en varias franjas. \"Tengo\" es el mismo de los sets: marcarlo acá lo marca allá. Usa el set que tengas en uso en cada franja."));
+  const lf=s.lf||"todas",fc=el("div","blsel");[["todas","Todas"],["faltan","Me faltan"],["sinmag","Tengo sin maguear"]].forEach(([k,l])=>{const b=el("button","chip",l);b.type="button";b.setAttribute("aria-pressed",lf===k);b.onclick=()=>{s.lf=k;belPut(s);bel();$("bllista").scrollIntoView({block:"start"})};fc.append(b)});lc.append(fc);
+  const tb=el("div","tw"),t=el("table","bllt"),th=el("thead"),hr=el("tr");["Nv","Pieza","Cant.","Tengo","Maguada","Ranura","Para quién","Franjas"].forEach(x=>hr.append(el("th",null,x)));th.append(hr);t.append(th);const bd=el("tbody");
+  all.filter(o=>lf==="faltan"?!has(o):lf==="sinmag"?has(o)&&!mg[o.nm]:true).forEach(o=>{const tr=el("tr",has(o)?(mg[o.nm]?"got mag":"got"):null);
+    const c1=el("input","cb");c1.type="checkbox";c1.checked=has(o);c1.style.setProperty("--c","var(--ok)");c1.setAttribute("aria-label","Tengo "+o.nm);c1.onchange=()=>{o.keys.forEach(x=>{if(c1.checked)s.own[x]=1;else delete s.own[x]});belPut(s);bel()};
+    const c2=el("input","cb");c2.type="checkbox";c2.checked=!!mg[o.nm];c2.style.setProperty("--c","var(--t-mag)");c2.setAttribute("aria-label","Maguada "+o.nm);c2.onchange=()=>{if(c2.checked)mg[o.nm]=1;else delete mg[o.nm];belPut(s);bel()};
+    const td=x=>{const d=el("td");d.append(x);return d},nm=el("span",null,o.nm);if(o.fu)nm.append(el("span","fu"," La Fuente"));
+    tr.append(el("td","mono",String(o.min)),td(nm),el("td","mono","×"+o.pj.size),td(c1),td(c2),el("td",null,o.slot),el("td",null,BEL_PJ.filter(p=>o.pj.has(p.k)).map(p=>p.n).join(", ")),el("td","mono",[...o.fr].sort((a,b)=>a-b).join(" / ")));bd.append(tr)});
+  t.append(bd);tb.append(t);lc.append(tb);box.append(lc);
 }
 /* Vistas */
 function view(){const v=(location.hash||"#semana").slice(1);["semana","almanax","crianza","suenos","beliades","registro","kamas","links"].forEach(x=>$("v-"+x).hidden=x!==v);document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"))}
