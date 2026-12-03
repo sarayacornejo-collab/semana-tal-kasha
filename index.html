@@ -596,6 +596,8 @@ footer{padding-top:6px}
 .blshop li.got{opacity:.5}
 .card.flat{transform:none!important}
 .card.flat::before,.card.flat::after{display:none}
+.blcp{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:copy}
+.blcp:hover{color:var(--orange);text-decoration:underline}
 .bllt td{vertical-align:middle}
 .bllt tr.got td{color:var(--mute)}
 .bllt tr.got.mag td{opacity:.55}
@@ -1720,6 +1722,7 @@ const BEL_RUTA=[{"k":"src","t":"La Fuente","lv":"Entras a nivel 2 · modo Aventu
 const belGet=()=>({pj:BEL_PJ.map(p=>({n:"",lv:1,ll:1})),chk:{},v:{},own:{},sel:"t",fr:"20",...get("tk-bel",{})});
 const belPut=s=>put("tk-bel",s);
 const belStat=s=>{if(!s)return"";const [ap,v,st,pot,d,cc,res]=s.split("|");const [a,m,po]=ap.split("/");return "+"+a+" PA · +"+m+" PM · +"+po+" alc · "+v+" vida · "+st+" stat · "+pot+" pot · "+d+" daños · "+cc+"% crít · "+res+"% res"};
+const belCp=n=>{const b=el("button","blcp",n);b.type="button";b.title="Copiar para buscar en el mercadillo";b.onclick=e=>{e.preventDefault();e.stopPropagation();copy(n)};return b};
 function belFrOf(lv){let f="20";BEL_FR.forEach(([k])=>{if(lv>=+k)f=k});return f}
 function bel(){
   const s=belGet(),box=$("belv");if(!box)return;box.textContent="";
@@ -1788,7 +1791,7 @@ function bel(){
     const ub=el("button",use===v?"chip":"ghost",use===v?"En uso":"Usar este");ub.type="button";if(use===v)ub.setAttribute("aria-pressed","true");ub.onclick=()=>{s.v[key]=v;belPut(s);bel()};
     col.append(h3,el("div","blst",belStat(d[v+"s"])));
     d[v].forEach((n,i)=>{if(n==="-")return;const r=el("label","blit"),c=el("input","cb"),ok=key+"|"+n;c.type="checkbox";c.checked=!!s.own[ok];c.style.setProperty("--c",P.c);c.title="Ya lo tengo";
-      c.onchange=()=>{if(c.checked)s.own[ok]=1;else delete s.own[ok];belPut(s);bel()};const nm=el("span",null,n.replace("*",""));if(n.endsWith("*"))nm.append(el("span","fu","La Fuente"));r.append(el("i",null,BEL_SLOT[i]),nm,c);col.append(r)});
+      c.onchange=()=>{if(c.checked)s.own[ok]=1;else delete s.own[ok];belPut(s);bel()};const nm=el("span");nm.append(belCp(n.replace("*","")));if(n.endsWith("*"))nm.append(el("span","fu","La Fuente"));r.append(el("i",null,BEL_SLOT[i]),nm,c);col.append(r)});
     col.append(ub);g.append(col)});
   ss.append(g);
   const lk=el("div","bllinks"),a1=el("a",null,"Stuff de Huzounet en Dofusbook");a1.href="https://d-bk.net/fr/d/"+BEL_DBK[key];a1.target="_blank";a1.rel="noopener";lk.append(a1);
@@ -1802,7 +1805,7 @@ function bel(){
   BEL_PJ.forEach(p=>{const k=s.fr+p.k,dd=BEL_SETS[k],u=s.v[k]||(p.k==="m"?"o":"h");dd[u].forEach(n=>{if(n==="-")return;const c=cnt[n]||(cnt[n]={n:0,got:0});c.n++;if(s.own[k+"|"+n])c.got++})});
   const fl=BEL_FR.find(f=>f[0]===s.fr)[1],items=Object.entries(cnt).sort((x,y)=>(x[1].got>=x[1].n)-(y[1].got>=y[1].n)||y[1].n-x[1].n||x[0].localeCompare(y[0],"es")),left=items.filter(([,c])=>c.got<c.n).length;
   sh.append(el("h2",null,"Lista de compras · Nv "+fl+" · los 5 PJ"),el("p","blnote",left?"Faltan "+left+" piezas distintas. Se marcan solas al tildarlas en cada set.":"Tienes todo lo de esta franja."));
-  const ul=el("ul","blshop");items.forEach(([n,c])=>{const li=el("li",c.got>=c.n?"got":null),t=el("span",null,n.replace("*","")+(n.endsWith("*")?" · drop de La Fuente":""));li.append(t,el("b",null,(c.got?c.got+"/":"")+"×"+c.n));ul.append(li)});
+  const ul=el("ul","blshop");items.forEach(([n,c])=>{const li=el("li",c.got>=c.n?"got":null),t=el("span");t.append(belCp(n.replace("*","")));if(n.endsWith("*"))t.append(" · drop de La Fuente");li.append(t,el("b",null,(c.got?c.got+"/":"")+"×"+c.n));ul.append(li)});
   sh.append(ul);box.append(sh);
   /* Lista completa: todas las franjas y los 5 PJ, consolidada */
   const mg=s.mag||(s.mag={}),occ={};
@@ -1818,7 +1821,7 @@ function bel(){
   all.filter(o=>lf==="faltan"?!has(o):lf==="sinmag"?has(o)&&!mg[o.nm]:true).forEach(o=>{const tr=el("tr",has(o)?(mg[o.nm]?"got mag":"got"):null);
     const c1=el("input","cb");c1.type="checkbox";c1.checked=has(o);c1.style.setProperty("--c","var(--ok)");c1.setAttribute("aria-label","Tengo "+o.nm);c1.onchange=()=>{o.keys.forEach(x=>{if(c1.checked)s.own[x]=1;else delete s.own[x]});belPut(s);bel()};
     const c2=el("input","cb");c2.type="checkbox";c2.checked=!!mg[o.nm];c2.style.setProperty("--c","var(--t-mag)");c2.setAttribute("aria-label","Maguada "+o.nm);c2.onchange=()=>{if(c2.checked)mg[o.nm]=1;else delete mg[o.nm];belPut(s);bel()};
-    const td=x=>{const d=el("td");d.append(x);return d},nm=el("span",null,o.nm);if(o.fu)nm.append(el("span","fu"," La Fuente"));
+    const td=x=>{const d=el("td");d.append(x);return d},nm=el("span");nm.append(belCp(o.nm));if(o.fu)nm.append(el("span","fu"," La Fuente"));
     tr.append(el("td","mono",String(o.min)),td(nm),el("td","mono","×"+o.pj.size),td(c1),td(c2),el("td",null,o.slot),el("td",null,BEL_PJ.filter(p=>o.pj.has(p.k)).map(p=>p.n).join(", ")),el("td","mono",[...o.fr].sort((a,b)=>a-b).join(" / ")));bd.append(tr)});
   t.append(bd);tb.append(t);lc.append(tb);box.append(lc);
 }
