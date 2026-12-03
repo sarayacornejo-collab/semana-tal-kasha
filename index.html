@@ -594,6 +594,8 @@ footer{padding-top:6px}
 .blshop li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-bottom:1px dashed var(--line);font-size:.86rem}
 .blshop li b{font:700 .86rem var(--f-m);color:var(--orange)}
 .blshop li.got{opacity:.5}
+.card.flat{transform:none!important}
+.card.flat::before,.card.flat::after{display:none}
 .bllt td{vertical-align:middle}
 .bllt tr.got td{color:var(--mute)}
 .bllt tr.got.mag td{opacity:.55}
@@ -1539,7 +1541,7 @@ $("ringegg").replaceWith(extA(SILV,$("ringegg").cloneNode()));
 if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
   const SEL=".acc-c,.lk,.stat,.todayalm,.remi,.ring,.day,.card";let cur=null,ev=null,raf=0;
   const off=e=>{if(!e)return;e.classList.remove("live");e.style.setProperty("--rx","0deg");e.style.setProperty("--ry","0deg")};
-  const paint=()=>{raf=0;if(!ev)return;const t=ev.target.closest?ev.target.closest(SEL):null;if(t!==cur){off(cur);cur=t}if(!t)return;
+  const paint=()=>{raf=0;if(!ev)return;let t=ev.target.closest?ev.target.closest(SEL):null;if(t&&t.closest(".flat"))t=null;if(t!==cur){off(cur);cur=t}if(!t)return;
     const b=t.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width,y=(ev.clientY-b.top)/b.height,m=b.width>700?1.1:b.width>320?2.4:5;
     t.classList.add("live");t.style.setProperty("--mx",x*100+"%");t.style.setProperty("--my",y*100+"%");t.style.setProperty("--ry",(x-.5)*2*m+"deg");t.style.setProperty("--rx",(.5-y)*2*m*(b.height>b.width?.5:1)+"deg")};
   addEventListener("pointermove",e=>{ev=e;if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
@@ -1808,7 +1810,7 @@ function bel(){
   const all=Object.values(occ).sort((a,b)=>a.min-b.min||a.slot.localeCompare(b.slot,"es")||a.nm.localeCompare(b.nm,"es"));
   const has=o=>o.keys.every(x=>s.own[x]);
   const tot=all.reduce((a,o)=>a+o.pj.size,0),got=all.filter(has).reduce((a,o)=>a+o.pj.size,0),mgd=all.filter(o=>mg[o.nm]).reduce((a,o)=>a+o.pj.size,0);
-  const lc=el("section","card");lc.id="bllista";
+  const lc=el("section","card flat");lc.id="bllista";
   const lh=el("div","hh");lh.append(el("h2","sect","Lista completa · todas las franjas"),el("b",null,got+"/"+tot));lc.append(lh);
   lc.append(el("p","blnote",tot+" unidades de "+all.length+" piezas distintas · "+got+" las tienes · "+mgd+" maguadas. Cada PJ cuenta una vez por pieza aunque la use en varias franjas. \"Tengo\" es el mismo de los sets: marcarlo acá lo marca allá. Usa el set que tengas en uso en cada franja."));
   const lf=s.lf||"todas",fc=el("div","blsel");[["todas","Todas"],["faltan","Me faltan"],["sinmag","Tengo sin maguear"]].forEach(([k,l])=>{const b=el("button","chip",l);b.type="button";b.setAttribute("aria-pressed",lf===k);b.onclick=()=>{s.lf=k;belPut(s);bel();$("bllista").scrollIntoView({block:"start"})};fc.append(b)});lc.append(fc);
