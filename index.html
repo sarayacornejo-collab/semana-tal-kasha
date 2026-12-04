@@ -601,6 +601,7 @@ footer{padding-top:6px}
 .bllt td{vertical-align:middle}
 .bllt tr.got td{color:var(--mute)}
 .bllt tr.got.mag td{opacity:.55}
+.blmi{display:block;font-size:.72rem;color:var(--warn,#c0582b);margin-top:2px}
 .bllt .fu{font-size:.66rem;color:var(--t-sue);font-weight:700;margin-left:4px}
 .bllt .cb{margin:0}
 
@@ -1722,6 +1723,10 @@ const BEL_RUTA=[{"k":"src","t":"La Fuente","lv":"Entras a nivel 2 · modo Aventu
 const belGet=()=>({pj:BEL_PJ.map(p=>({n:"",lv:1,ll:1})),chk:{},v:{},own:{},sel:"t",fr:"20",...get("tk-bel",{})});
 const belPut=s=>put("tk-bel",s);
 const belStat=s=>{if(!s)return"";const [ap,v,st,pot,d,cc,res]=s.split("|");const [a,m,po]=ap.split("/");return "+"+a+" PA · +"+m+" PM · +"+po+" alc · "+v+" vida · "+st+" stat · "+pot+" pot · "+d+" daños · "+cc+"% crít · "+res+"% res"};
+/* Una unidad por PJ: si el PJ la marcó en cualquier franja o set, la tiene */
+const belPk=x=>{const i=x.indexOf("|"),k=x.slice(0,i);return{pk:k.replace(/^\d+/,""),fr:k.match(/^\d+/)[0],nm:x.slice(i+1).replace("*","")}};
+const belOwn=s=>{const m={};Object.keys(s.own).forEach(x=>{const o=belPk(x);(m[o.nm]||(m[o.nm]={}))[o.pk]=(m[o.nm][o.pk]||[]).concat(o.fr)});return m};
+const belDrop=(s,nm,pks)=>Object.keys(s.own).forEach(x=>{const o=belPk(x);if(o.nm===nm&&pks.includes(o.pk))delete s.own[x]});
 const belCp=n=>{const b=el("button","blcp",n);b.type="button";b.title="Copiar para buscar en el mercadillo";b.onclick=e=>{e.preventDefault();e.stopPropagation();copy(n)};return b};
 function belFrOf(lv){let f="20";BEL_FR.forEach(([k])=>{if(lv>=+k)f=k});return f}
 function bel(){
@@ -1782,7 +1787,7 @@ function bel(){
   const sp=el("div","blsel");BEL_PJ.forEach(p=>{const b=el("button","chip",p.n);b.type="button";b.style.setProperty("--c",p.c);b.setAttribute("aria-pressed",s.sel===p.k);b.onclick=()=>{s.sel=p.k;belPut(s);bel()};sp.append(b)});
   const sf=el("div","blsel");BEL_FR.forEach(([k,l])=>{const b=el("button","chip","Nv "+l);b.type="button";b.setAttribute("aria-pressed",s.fr===k);b.onclick=()=>{s.fr=k;belPut(s);bel()};sf.append(b)});
   ss.append(sp,sf);
-  const key=s.fr+s.sel,d=BEL_SETS[key],P=BEL_PJ.find(p=>p.k===s.sel),five=s.sel==="m",tank=five&&+s.fr>=80;
+  const OW=belOwn(s),key=s.fr+s.sel,d=BEL_SETS[key],P=BEL_PJ.find(p=>p.k===s.sel),five=s.sel==="m",tank=five&&+s.fr>=80;
   const use=s.v[key]||(five?"o":"h");
   const g=el("div","blgrid");g.style.setProperty("--c",P.c);
   [["h",five?"Huzounet multi":"Base Huzounet",null],["o",tank?"Full vida (propuesta)":five?"Potencia y daños (propuesta)":"Variante por rol (optimizador)",d.g]].forEach(([v,t,gain])=>{
@@ -1790,8 +1795,8 @@ function bel(){
     if(v==="o"&&gain!=null&&!five)h3.append(el("small",null,(gain>0?"+":"")+gain+"% daño estimado"));
     const ub=el("button",use===v?"chip":"ghost",use===v?"En uso":"Usar este");ub.type="button";if(use===v)ub.setAttribute("aria-pressed","true");ub.onclick=()=>{s.v[key]=v;belPut(s);bel()};
     col.append(h3,el("div","blst",belStat(d[v+"s"])));
-    d[v].forEach((n,i)=>{if(n==="-")return;const r=el("label","blit"),c=el("input","cb"),ok=key+"|"+n;c.type="checkbox";c.checked=!!s.own[ok];c.style.setProperty("--c",P.c);c.title="Ya lo tengo";
-      c.onchange=()=>{if(c.checked)s.own[ok]=1;else delete s.own[ok];belPut(s);bel()};const nm=el("span");nm.append(belCp(n.replace("*","")));if(n.endsWith("*"))nm.append(el("span","fu","La Fuente"));r.append(el("i",null,BEL_SLOT[i]),nm,c);col.append(r)});
+    d[v].forEach((n,i)=>{if(n==="-")return;const r=el("label","blit"),c=el("input","cb"),ok=key+"|"+n;c.type="checkbox";c.checked=!!(OW[n.replace("*","")]||{})[s.sel];c.style.setProperty("--c",P.c);c.title="Ya lo tengo";
+      c.onchange=()=>{if(c.checked)s.own[ok]=1;else belDrop(s,n.replace("*",""),[s.sel]);belPut(s);bel()};const nm=el("span");nm.append(belCp(n.replace("*","")));if(n.endsWith("*"))nm.append(el("span","fu","La Fuente"));r.append(el("i",null,BEL_SLOT[i]),nm,c);col.append(r)});
     col.append(ub);g.append(col)});
   ss.append(g);
   const lk=el("div","bllinks"),a1=el("a",null,"Stuff de Huzounet en Dofusbook");a1.href="https://d-bk.net/fr/d/"+BEL_DBK[key];a1.target="_blank";a1.rel="noopener";lk.append(a1);
@@ -1802,7 +1807,7 @@ function bel(){
   box.append(ss);
   /* Lista de compras de la franja */
   const sh=el("section","card"),cnt={};
-  BEL_PJ.forEach(p=>{const k=s.fr+p.k,dd=BEL_SETS[k],u=s.v[k]||(p.k==="m"?"o":"h");dd[u].forEach(n=>{if(n==="-")return;const c=cnt[n]||(cnt[n]={n:0,got:0});c.n++;if(s.own[k+"|"+n])c.got++})});
+  BEL_PJ.forEach(p=>{const k=s.fr+p.k,dd=BEL_SETS[k],u=s.v[k]||(p.k==="m"?"o":"h");dd[u].forEach(n=>{if(n==="-")return;const c=cnt[n]||(cnt[n]={n:0,got:0});c.n++;if((OW[n.replace("*","")]||{})[p.k])c.got++})});
   const fl=BEL_FR.find(f=>f[0]===s.fr)[1],items=Object.entries(cnt).sort((x,y)=>(x[1].got>=x[1].n)-(y[1].got>=y[1].n)||y[1].n-x[1].n||x[0].localeCompare(y[0],"es")),left=items.filter(([,c])=>c.got<c.n).length;
   sh.append(el("h2",null,"Lista de compras · Nv "+fl+" · los 5 PJ"),el("p","blnote",left?"Faltan "+left+" piezas distintas. Se marcan solas al tildarlas en cada set.":"Tienes todo lo de esta franja."));
   const ul=el("ul","blshop");items.forEach(([n,c])=>{const li=el("li",c.got>=c.n?"got":null),t=el("span");t.append(belCp(n.replace("*","")));if(n.endsWith("*"))t.append(" · drop de La Fuente");li.append(t,el("b",null,(c.got?c.got+"/":"")+"×"+c.n));ul.append(li)});
@@ -1811,19 +1816,30 @@ function bel(){
   const mg=s.mag||(s.mag={}),occ={};
   BEL_FR.forEach(([fr])=>BEL_PJ.forEach(p=>{const k=fr+p.k,dd=BEL_SETS[k];if(!dd)return;const u=s.v[k]||(p.k==="m"?"o":"h");dd[u].forEach((n,i)=>{if(n==="-")return;const nm=n.replace("*",""),o=occ[nm]||(occ[nm]={nm,fu:n.endsWith("*"),slot:BEL_SLOT[i],pj:new Set(),fr:new Set(),keys:[],min:+fr});o.pj.add(p.k);o.fr.add(fr);o.keys.push(k+"|"+n);o.min=Math.min(o.min,+fr)})}));
   const all=Object.values(occ).sort((a,b)=>a.min-b.min||a.slot.localeCompare(b.slot,"es")||a.nm.localeCompare(b.nm,"es"));
-  const has=o=>o.keys.every(x=>s.own[x]);
-  const tot=all.reduce((a,o)=>a+o.pj.size,0),got=all.filter(has).reduce((a,o)=>a+o.pj.size,0),mgd=all.filter(o=>mg[o.nm]).reduce((a,o)=>a+o.pj.size,0);
+  const miss=o=>[...o.pj].filter(p=>!(OW[o.nm]||{})[p]),spare=o=>Object.keys(OW[o.nm]||{}).filter(p=>!o.pj.has(p)),has=o=>!miss(o).length,pjn=a=>a.map(k=>BEL_PJ.find(p=>p.k===k).n).join(", ");
+  const tot=all.reduce((a,o)=>a+o.pj.size,0),got=all.reduce((a,o)=>a+o.pj.size-miss(o).length,0),mgd=all.filter(o=>mg[o.nm]).reduce((a,o)=>a+o.pj.size,0);
   const lc=el("section","card flat");lc.id="bllista";
   const lh=el("div","hh");lh.append(el("h2","sect","Lista completa · todas las franjas"),el("b",null,got+"/"+tot));lc.append(lh);
-  lc.append(el("p","blnote",tot+" unidades de "+all.length+" piezas distintas · "+got+" las tienes · "+mgd+" maguadas. Cada PJ cuenta una vez por pieza aunque la use en varias franjas. \"Tengo\" es el mismo de los sets: marcarlo acá lo marca allá. Usa el set que tengas en uso en cada franja."));
+  lc.append(el("p","blnote",tot+" unidades de "+all.length+" piezas distintas · "+got+" las tienes · "+mgd+" maguadas. Cada PJ cuenta una vez por pieza aunque la use en varias franjas. \"Tengo\" va por PJ: si un PJ ya tiene la pieza de otra franja o de un set que descartaste, cuenta. Cant. muestra tienes/necesitas cuando te falta alguna."));
   const lf=s.lf||"todas",fc=el("div","blsel");[["todas","Todas"],["faltan","Me faltan"],["sinmag","Tengo sin maguear"]].forEach(([k,l])=>{const b=el("button","chip",l);b.type="button";b.setAttribute("aria-pressed",lf===k);b.onclick=()=>{s.lf=k;belPut(s);bel();$("bllista").scrollIntoView({block:"start"})};fc.append(b)});const lq=el("input","zq");lq.type="search";lq.placeholder="Buscar pieza por nombre";lq.setAttribute("aria-label","Buscar pieza");lq.value=window._blq||"";lq.style.maxWidth="360px";const ls=el("select","zq");ls.setAttribute("aria-label","Filtrar por ranura");ls.style.maxWidth="200px";[["","Todas las ranuras"],...[...new Set(BEL_SLOT)].map(x=>[x,x])].forEach(([v,l])=>{const o=el("option",null,l);o.value=v;ls.append(o)});ls.value=window._bls||"";fc.append(lq,ls);lc.append(fc);
   const tb=el("div","tw"),t=el("table","bllt"),th=el("thead"),hr=el("tr");["Nv","Pieza","Cant.","Tengo","Maguada","Ranura","Para quién","Franjas"].forEach(x=>hr.append(el("th",null,x)));th.append(hr);t.append(th);const bd=el("tbody");
   all.filter(o=>lf==="faltan"?!has(o):lf==="sinmag"?has(o)&&!mg[o.nm]:true).forEach(o=>{const tr=el("tr",has(o)?(mg[o.nm]?"got mag":"got"):null);
-    const c1=el("input","cb");c1.type="checkbox";c1.checked=has(o);c1.style.setProperty("--c","var(--ok)");c1.setAttribute("aria-label","Tengo "+o.nm);c1.onchange=()=>{o.keys.forEach(x=>{if(c1.checked)s.own[x]=1;else delete s.own[x]});belPut(s);bel()};
+    const c1=el("input","cb");c1.type="checkbox";c1.checked=has(o);c1.style.setProperty("--c","var(--ok)");c1.setAttribute("aria-label","Tengo "+o.nm);c1.onchange=()=>{if(c1.checked)o.keys.forEach(x=>s.own[x]=1);else belDrop(s,o.nm,[...o.pj]);belPut(s);bel()};
     const c2=el("input","cb");c2.type="checkbox";c2.checked=!!mg[o.nm];c2.style.setProperty("--c","var(--t-mag)");c2.setAttribute("aria-label","Maguada "+o.nm);c2.onchange=()=>{if(c2.checked)mg[o.nm]=1;else delete mg[o.nm];belPut(s);bel()};
-    const td=x=>{const d=el("td");d.append(x);return d},nm=el("span");nm.append(belCp(o.nm));if(o.fu)nm.append(el("span","fu"," La Fuente"));
-    tr.append(el("td","mono",String(o.min)),td(nm),el("td","mono","×"+o.pj.size),td(c1),td(c2),el("td",null,o.slot),el("td",null,BEL_PJ.filter(p=>o.pj.has(p.k)).map(p=>p.n).join(", ")),el("td","mono",[...o.fr].sort((a,b)=>a-b).join(" / ")));bd.append(tr)});
+    const td=x=>{const d=el("td");d.append(x);return d},nm=el("span");nm.append(belCp(o.nm));if(o.fu)nm.append(el("span","fu"," La Fuente"));const mi=miss(o),sp=spare(o);if(mi.length&&mi.length<o.pj.size)nm.append(el("small","blmi","Falta para "+pjn(mi)+(sp.length?" · puedes pasarle la de "+pjn(sp.slice(0,mi.length)):"")));
+    tr.append(el("td","mono",String(o.min)),td(nm),el("td","mono",(mi.length&&mi.length<o.pj.size?(o.pj.size-mi.length)+"/":"")+"×"+o.pj.size),td(c1),td(c2),el("td",null,o.slot),el("td",null,BEL_PJ.filter(p=>o.pj.has(p.k)).map(p=>p.n).join(", ")),el("td","mono",[...o.fr].sort((a,b)=>a-b).join(" / ")));bd.append(tr)});
   t.append(bd);tb.append(t);lc.append(tb);box.append(lc);
+  /* Reserva: lo que compraste para sets que ya no usas */
+  const slotOf=nm=>{for(const k in BEL_SETS)for(const u in BEL_SETS[k]){if(!Array.isArray(BEL_SETS[k][u]))continue;const i=BEL_SETS[k][u].findIndex(x=>x.replace("*","")===nm);if(i>=0)return BEL_SLOT[i]}return""};
+  const rs=Object.entries(OW).map(([nm,m])=>{const o=occ[nm]||{nm,pj:new Set()},sp=spare(o),mi=occ[nm]?miss(o):[];return{nm,sp,mi,m}}).filter(r=>r.sp.length).sort((a,b)=>Math.min(...a.sp.flatMap(p=>a.m[p]))-Math.min(...b.sp.flatMap(p=>b.m[p]))||a.nm.localeCompare(b.nm,"es"));
+  const rc=el("section","card flat");rc.id="blres";const ru=rs.reduce((a,r)=>a+r.sp.length,0);
+  const rh=el("div","hh");rh.append(el("h2","sect","Reserva · lo que compraste y tus sets ya no usan"),el("b",null,String(ru)));rc.append(rh);
+  rc.append(el("p","blnote",rs.length?ru+" unidades de "+rs.length+" piezas. Son de sets que descartaste. Guárdalas por si cambias de idea y véndelas cuando pases esa franja. Si la columna \"Sirve para\" tiene un PJ, pásasela en vez de comprar otra. \"Ya la vendí\" borra la marca.":"No te sobra nada: todo lo que marcaste lo usa algún set."));
+  if(rs.length){const rw=el("div","tw"),rt=el("table","bllt"),rhd=el("thead"),rr=el("tr");["Nv","Pieza","Sobran","Ranura","Comprada para","Sirve para",""].forEach(x=>rr.append(el("th",null,x)));rhd.append(rr);rt.append(rhd);const rb=el("tbody");
+    rs.forEach(r=>{const tr=el("tr"),frs=r.sp.flatMap(p=>r.m[p].map(Number)),nm=el("span");nm.append(belCp(r.nm));const b=el("button","ghost","Ya la vendí");b.type="button";b.onclick=()=>{belDrop(s,r.nm,r.sp);belPut(s);bel();$("blres").scrollIntoView({block:"start"})};const c=el("td");c.append(b);
+      tr.append(el("td","mono",String(Math.min(...frs))),(()=>{const d=el("td");d.append(nm);return d})(),el("td","mono","×"+r.sp.length),el("td",null,slotOf(r.nm)),el("td",null,r.sp.map(p=>BEL_PJ.find(x=>x.k===p).n+" "+[...new Set(r.m[p])].sort((a,b)=>a-b).join("/")).join(", ")),el("td",null,r.mi.length?pjn(r.mi):"—"),c);rb.append(tr)});
+    rt.append(rb);rw.append(rt);rc.append(rw)}
+  box.append(rc);
   const nz=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const lfil=()=>{const q=nz(lq.value.trim()),sl=ls.value;window._blq=lq.value;window._bls=sl;bd.querySelectorAll("tr").forEach(r=>{r.hidden=(!!q&&!nz(r.cells[1].textContent).includes(q))||(!!sl&&r.cells[5].textContent!==sl)})};lq.oninput=lfil;ls.onchange=lfil;lfil();
 }
